@@ -1,0 +1,435 @@
+[
+    {
+        "id": "7dc1d77a3b2d490d",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "2d2c072a100adde3",
+        "type": "mqtt-broker",
+        "name": "mosquitto",
+        "broker": "mosquitto",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "ddb9971c8d2f83c7",
+        "type": "s7 endpoint",
+        "transport": "iso-on-tcp",
+        "address": "192.168.0.1",
+        "port": "102",
+        "rack": "0",
+        "slot": "1",
+        "localtsaphi": "01",
+        "localtsaplo": "00",
+        "remotetsaphi": "01",
+        "remotetsaplo": "00",
+        "connmode": "rack-slot",
+        "adapter": "",
+        "busaddr": 2,
+        "cycletime": "50",
+        "timeout": 2000,
+        "name": "PLC1",
+        "vartable": [
+            {
+                "addr": "DB5,X0.0",
+                "name": "St_Gate1"
+            },
+            {
+                "addr": "DB5,X0.1",
+                "name": "St_Gate2"
+            },
+            {
+                "addr": "DB5,X0.2",
+                "name": "St_ObjectAtGate1"
+            },
+            {
+                "addr": "DB5,X0.3",
+                "name": "St_ObjectAtGate2"
+            },
+            {
+                "addr": "DB5,BYTE2",
+                "name": "St_State"
+            },
+            {
+                "addr": "DB5,X0.4",
+                "name": "St_MotorForward"
+            },
+            {
+                "addr": "DB5,X0.5",
+                "name": "St_MotorBackward"
+            },
+            {
+                "addr": "DB5,X0.6",
+                "name": "St_MovingForward"
+            },
+            {
+                "addr": "DB5,X0.7",
+                "name": "St_MovingBackward"
+            },
+            {
+                "addr": "DB5,X1.0",
+                "name": "St_InStation1"
+            },
+            {
+                "addr": "DB5,X1.1",
+                "name": "St_InStation2"
+            },
+            {
+                "addr": "DB5,X3.0",
+                "name": "Cmd_MoveForward"
+            },
+            {
+                "addr": "DB5,X3.1",
+                "name": "Cmd_MoveBackward"
+            },
+            {
+                "addr": "DB5,X3.2",
+                "name": "Cmd_ModeAuto"
+            },
+            {
+                "addr": "DB5,X3.3",
+                "name": "Cmd_Stop"
+            },
+            {
+                "addr": "DB5,X3.4",
+                "name": "Cmd_StartCycle"
+            },
+            {
+                "addr": "DB5,X1.4",
+                "name": "St_ModeAuto"
+            },
+            {
+                "addr": "DB5,X1.3",
+                "name": "St_StopLatched"
+            },
+            {
+                "addr": "DB5,X1.2",
+                "name": "St_Running"
+            }
+        ]
+    },
+    {
+        "id": "a185e528846528a6",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-s7": "3.1.1"
+        }
+    },
+    {
+        "id": "1bbdde9d8aae458e",
+        "type": "function",
+        "z": "7dc1d77a3b2d490d",
+        "name": "Normalize Status",
+        "func": "const p = msg.payload || {};\n\nconst status = {\n    deviceId: \"device_1\",\n\n    gate1: !!p.St_Gate1,\n    gate2: !!p.St_Gate2,\n\n    objectAtGate1: !!p.St_ObjectAtGate1,\n    objectAtGate2: !!p.St_ObjectAtGate2,\n\n    state: Number(p.St_State ?? 0),\n\n    motorForward: !!p.St_MotorForward,\n    motorBackward: !!p.St_MotorBackward,\n    movingForward: !!p.St_MovingForward,\n    movingBackward: !!p.St_MovingBackward,\n\n    inStation1: !!p.St_InStation1,\n    inStation2: !!p.St_InStation2,\n\n    modeAuto: !!p.St_ModeAuto,\n    stopLatched: !!p.St_StopLatched,\n    running: !!p.St_Running\n};\n\n// topic pre MQTT\nmsg.topic = \"plc/device_1/data\";\n\n// payload bez timestampu (dole ho pridáme až pri zmene)\nmsg.payload = status;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1170,
+        "y": 180,
+        "wires": [
+            [
+                "58a39e668fa58003"
+            ]
+        ]
+    },
+    {
+        "id": "f508f79d83fb3bb6",
+        "type": "mqtt out",
+        "z": "7dc1d77a3b2d490d",
+        "name": "Publish to MQTT",
+        "topic": "plc/device_1/data",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "2d2c072a100adde3",
+        "x": 1750,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "b3168f09cbffc84f",
+        "type": "s7 in",
+        "z": "7dc1d77a3b2d490d",
+        "endpoint": "ddb9971c8d2f83c7",
+        "mode": "all",
+        "variable": "Temperature",
+        "diff": true,
+        "name": "Data from PLC",
+        "x": 880,
+        "y": 180,
+        "wires": [
+            [
+                "1bbdde9d8aae458e",
+                "20794c465fc9ae6f"
+            ]
+        ]
+    },
+    {
+        "id": "20794c465fc9ae6f",
+        "type": "debug",
+        "z": "7dc1d77a3b2d490d",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1140,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "6760860c9c8908e1",
+        "type": "mqtt in",
+        "z": "7dc1d77a3b2d490d",
+        "name": "",
+        "topic": "plc/device_1/commands/#",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "2d2c072a100adde3",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 920,
+        "y": 540,
+        "wires": [
+            [
+                "4607a32cade82157"
+            ]
+        ]
+    },
+    {
+        "id": "4607a32cade82157",
+        "type": "debug",
+        "z": "7dc1d77a3b2d490d",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1220,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "7a0d54844e3c7a39",
+        "type": "mqtt in",
+        "z": "7dc1d77a3b2d490d",
+        "name": "Commands from API",
+        "topic": "plc/device_1/commands/#",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "2d2c072a100adde3",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 930,
+        "y": 780,
+        "wires": [
+            [
+                "f565e832424577e9",
+                "dcdc5a2f3af015e5"
+            ]
+        ]
+    },
+    {
+        "id": "f565e832424577e9",
+        "type": "function",
+        "z": "7dc1d77a3b2d490d",
+        "name": "Map Cmd",
+        "func": "var data = msg.payload;\nvar command = data.command;\nvar val = data.value;\nvar msgs = [];\n\nswitch (command) {\n    case 'set_mode_auto':\n        msgs.push({ payload: val !== false, variable: \"Cmd_ModeAuto\" });\n        if (val !== false) {\n            msgs.push({ payload: false, variable: \"Cmd_MoveForward\" });\n            msgs.push({ payload: false, variable: \"Cmd_MoveBackward\" });\n        }\n        break;\n    case 'stop':\n        msgs.push({ payload: val !== false, variable: \"Cmd_Stop\" });\n        break;\n    case 'start_cycle':\n        msgs.push({ payload: false, variable: \"Cmd_Stop\" });\n        msgs.push({ payload: val !== false, variable: \"Cmd_StartCycle\" });\n        break;\n    case 'move_forward':\n        if (val === false) {\n            msgs.push({ payload: false, variable: \"Cmd_MoveForward\" });\n        } else {\n            msgs.push({ payload: true, variable: \"Cmd_MoveForward\" });\n            msgs.push({ payload: false, variable: \"Cmd_MoveBackward\" });\n        }\n        break;\n    case 'move_backward':\n        if (val === false) {\n            msgs.push({ payload: false, variable: \"Cmd_MoveBackward\" });\n        } else {\n            msgs.push({ payload: false, variable: \"Cmd_MoveForward\" });\n            msgs.push({ payload: true, variable: \"Cmd_MoveBackward\" });\n        }\n        break;\n    case 'manual_stop':\n        msgs.push({ payload: false, variable: \"Cmd_MoveForward\" });\n        msgs.push({ payload: false, variable: \"Cmd_MoveBackward\" });\n        break;\n}\n\nfor (var i = 0; i < msgs.length; i++) {\n    node.send(msgs[i]);\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1250,
+        "y": 800,
+        "wires": [
+            [
+                "f24b492cb56a98b7",
+                "ee6062f8540e19f4"
+            ]
+        ]
+    },
+    {
+        "id": "f24b492cb56a98b7",
+        "type": "s7 out",
+        "z": "7dc1d77a3b2d490d",
+        "endpoint": "ddb9971c8d2f83c7",
+        "variable": "",
+        "name": "write to PLC",
+        "x": 1550,
+        "y": 800,
+        "wires": []
+    },
+    {
+        "id": "ee6062f8540e19f4",
+        "type": "debug",
+        "z": "7dc1d77a3b2d490d",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1390,
+        "y": 940,
+        "wires": []
+    },
+    {
+        "id": "dcdc5a2f3af015e5",
+        "type": "debug",
+        "z": "7dc1d77a3b2d490d",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1170,
+        "y": 940,
+        "wires": []
+    },
+    {
+        "id": "58a39e668fa58003",
+        "type": "function",
+        "z": "7dc1d77a3b2d490d",
+        "name": "OnChange",
+        "func": "const current = msg.payload || {};\nconst prev = flow.get(\"lastStatus\");\n\n// porovnanie bez timestampu (timestamp by menil payload stále)\nconst same = prev && JSON.stringify(prev) === JSON.stringify(current);\n\nif (same) {\n    return null; // nič sa nezmenilo -> neposielaj nič ďalej\n}\n\n// vytvor \"event\" payload s timestampom až pri zmene\nconst out = {\n    ...current,\n    timestamp: new Date().toISOString()\n};\n\n// voliteľne: zoznam zmien\nif (prev) {\n    const changes = {};\n    for (const k of Object.keys(current)) {\n        if (prev[k] !== current[k]) {\n            changes[k] = { from: prev[k], to: current[k] };\n        }\n    }\n    out.changes = changes;\n}\n\n// cache pre ďalšie porovnanie + pre API GET\nflow.set(\"lastStatus\", current);\nflow.set(\"latestStatusForApi\", out);\n\nmsg.payload = out;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1470,
+        "y": 180,
+        "wires": [
+            [
+                "f508f79d83fb3bb6",
+                "71b94ca547cd8317"
+            ]
+        ]
+    },
+    {
+        "id": "71b94ca547cd8317",
+        "type": "debug",
+        "z": "7dc1d77a3b2d490d",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1720,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "2d877aec1365f248",
+        "type": "s7 in",
+        "z": "7dc1d77a3b2d490d",
+        "endpoint": "ddb9971c8d2f83c7",
+        "mode": "single",
+        "variable": "",
+        "diff": true,
+        "name": "",
+        "x": 890,
+        "y": 680,
+        "wires": [
+            [
+                "70838d8c487a3f82"
+            ]
+        ]
+    },
+    {
+        "id": "70838d8c487a3f82",
+        "type": "function",
+        "z": "7dc1d77a3b2d490d",
+        "name": "catch error",
+        "func": "msg.payload = { online: false };\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1070,
+        "y": 680,
+        "wires": [
+            [
+                "de69fad18a4d74d1"
+            ]
+        ]
+    },
+    {
+        "id": "de69fad18a4d74d1",
+        "type": "mqtt out",
+        "z": "7dc1d77a3b2d490d",
+        "name": "",
+        "topic": "plc/device_1/status",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "2d2c072a100adde3",
+        "x": 1310,
+        "y": 680,
+        "wires": []
+    }
+]

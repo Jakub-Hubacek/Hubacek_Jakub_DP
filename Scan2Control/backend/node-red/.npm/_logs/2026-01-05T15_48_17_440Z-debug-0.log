@@ -1,0 +1,45 @@
+0 verbose cli /usr/local/bin/node /usr/local/bin/npm
+1 info using npm@10.8.2
+2 info using node@v20.19.6
+3 silly config load:file:/usr/local/lib/node_modules/npm/npmrc
+4 silly config load:file:/data/.npmrc
+5 silly config load:file:/usr/src/node-red/.npmrc
+6 silly config load:file:/usr/local/etc/npmrc
+7 verbose title npm install node-red-contrib-s7@3.1.1
+8 verbose argv "install" "--no-audit" "--no-update-notifier" "--no-fund" "--save" "--save-prefix" "~" "--omit" "dev" "--engine-strict" "node-red-contrib-s7@3.1.1"
+9 verbose logfile logs-max:10 dir:/data/.npm/_logs/2026-01-05T15_48_17_440Z-
+10 verbose logfile /data/.npm/_logs/2026-01-05T15_48_17_440Z-debug-0.log
+11 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+12 silly logfile done cleaning log files
+13 silly idealTree buildDeps
+14 silly fetch manifest node-red-contrib-s7@3.1.1
+15 silly packumentCache full:https://registry.npmjs.org/node-red-contrib-s7 cache-miss
+16 http fetch GET 200 https://registry.npmjs.org/node-red-contrib-s7 690ms (cache miss)
+17 silly packumentCache full:https://registry.npmjs.org/node-red-contrib-s7 set size:undefined disposed:false
+18 silly placeDep ROOT node-red-contrib-s7@3.1.1 OK for: node-red-project@0.0.1 want: 3.1.1
+19 silly fetch manifest @st-one-io/nodes7@1.1.0
+20 silly packumentCache full:https://registry.npmjs.org/@st-one-io%2fnodes7 cache-miss
+21 http fetch GET 200 https://registry.npmjs.org/@st-one-io%2fnodes7 1081ms (cache miss)
+22 silly packumentCache full:https://registry.npmjs.org/@st-one-io%2fnodes7 set size:undefined disposed:false
+23 silly placeDep ROOT @st-one-io/nodes7@1.1.0 OK for: node-red-contrib-s7@3.1.1 want: 1.1.0
+24 silly fetch manifest iso-on-tcp@^0.1.0
+25 silly packumentCache full:https://registry.npmjs.org/iso-on-tcp cache-miss
+26 http fetch GET 200 https://registry.npmjs.org/iso-on-tcp 374ms (cache miss)
+27 silly packumentCache full:https://registry.npmjs.org/iso-on-tcp set size:undefined disposed:false
+28 silly placeDep ROOT iso-on-tcp@0.1.0 OK for: @st-one-io/nodes7@1.1.0 want: ^0.1.0
+29 silly reify moves {}
+30 silly tarball no local data for node-red-contrib-s7@https://registry.npmjs.org/node-red-contrib-s7/-/node-red-contrib-s7-3.1.1.tgz. Extracting by manifest.
+31 silly tarball no local data for iso-on-tcp@https://registry.npmjs.org/iso-on-tcp/-/iso-on-tcp-0.1.0.tgz. Extracting by manifest.
+32 silly tarball no local data for @st-one-io/nodes7@https://registry.npmjs.org/@st-one-io/nodes7/-/nodes7-1.1.0.tgz. Extracting by manifest.
+33 http fetch GET 200 https://registry.npmjs.org/node-red-contrib-s7/-/node-red-contrib-s7-3.1.1.tgz 205ms (cache miss)
+34 http fetch GET 200 https://registry.npmjs.org/iso-on-tcp/-/iso-on-tcp-0.1.0.tgz 311ms (cache miss)
+35 http fetch GET 200 https://registry.npmjs.org/@st-one-io/nodes7/-/nodes7-1.1.0.tgz 965ms (cache miss)
+36 silly ADD node_modules/iso-on-tcp
+37 silly ADD node_modules/@st-one-io/nodes7
+38 silly ADD node_modules/node-red-contrib-s7
+39 verbose cwd /data
+40 verbose os Linux 5.15.153.1-microsoft-standard-WSL2
+41 verbose node v20.19.6
+42 verbose npm  v10.8.2
+43 verbose exit 0
+44 info ok

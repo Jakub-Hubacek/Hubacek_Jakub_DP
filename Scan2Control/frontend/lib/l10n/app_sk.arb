@@ -1,0 +1,405 @@
+{
+  "@@locale": "sk",
+  "appTitle": "Scan2Control",
+  "plcManagement": "Správa PLC zariadení",
+  "login": "Prihlásenie",
+  "loginButton": "Prihlásiť sa",
+  "loggingIn": "Prihlasujem…",
+  "email": "E-mail",
+  "emailRequired": "E-mail je povinný",
+  "emailInvalid": "Zadaj platný e-mail",
+  "password": "Heslo",
+  "passwordRequired": "Heslo je povinné",
+  "invalidCredentials": "Neplatné údaje",
+  "noAccount": "Nemáš účet? Zaregistruj sa",
+  "registration": "Registrácia",
+  "register": "Vytvoriť účet",
+  "registering": "Registrujem…",
+  "name": "Meno",
+  "nameRequired": "Meno je povinné",
+  "surname": "Priezvisko",
+  "surnameRequired": "Priezvisko je povinné",
+  "passwordMin6": "Heslo (min 6 znakov)",
+  "passwordTooShort": "Heslo musí mať aspoň 6 znakov",
+  "accountCreated": "Účet vytvorený — prihlás sa.",
+  "registrationFailed": "Registrácia zlyhala",
+  "hasAccount": "Máš účet? Prihlásiť sa",
+  "logout": "Odhlásiť sa",
+  "logoutConfirm": "Odhlásiť sa?",
+  "logoutMessage": "Naozaj sa chceš odhlásiť?",
+  "logoutButton": "Odhlásiť",
+  "cancel": "Zrušiť",
+  "arucoScanner": "ArUco Skener",
+  "arucoScannerDesc": "Identifikácia PLC zariadení pomocou ArUco identifikátorov",
+  "devices": "Zariadenia",
+  "devicesDesc": "Zoznam registrovaných PLC zariadení",
+  "aboutApp": "O aplikácii",
+  "aboutDescription": "Mobilná aplikácia na správu a ovládanie PLC zariadení pomocou ArUco identifikátorov.",
+  "thesis": "Diplomová práca",
+  "serverOnline": "Server dostupný",
+  "serverOffline": "Server nedostupný",
+  "serverUnreachable": "Server {url} nedostupný",
+  "@serverUnreachable": {
+    "placeholders": {
+      "url": {"type": "String"}
+    }
+  },
+  "pointAtAruco": "Namier na ArUco identifikátor (5x5). ",
+  "found": "Nájdené: {count}",
+  "@found": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "noArucoDetected": "Žiadny ArUco identifikátor nebol rozpoznaný",
+  "selectDevice": "Vyberte zariadenie:",
+  "detectedDevice": "Rozpoznané zariadenie:",
+  "closest": "Najbližšie (najväčšie)",
+  "arucoRecognized": "ArUco identifikátor rozpoznaný",
+  "openPlcQuestion": "ID zariadenia: {id}\n\nChcete otvoriť ovládanie tohto PLC?",
+  "@openPlcQuestion": {
+    "placeholders": {
+      "id": {"type": "int"}
+    }
+  },
+  "open": "Otvoriť",
+  "online": "Online",
+  "offline": "Offline",
+  "control": "Ovládanie",
+  "pump": "Čerpadlo (Pump)",
+  "pumpOn": "Zapnuté",
+  "pumpOff": "Vypnuté",
+  "commandSent": "Príkaz \"{cmd}\" odoslaný",
+  "@commandSent": {
+    "placeholders": {
+      "cmd": {"type": "String"}
+    }
+  },
+  "commandError": "Chyba pri odosielaní príkazu",
+  "connectionError": "Nepodarilo sa pripojiť k serveru",
+  "tryAgain": "Skúsiť znova",
+  "deviceNotRegistered": "Zariadenie s ArUco ID {id}\nnie je registrované",
+  "@deviceNotRegistered": {
+    "placeholders": {
+      "id": {"type": "int"}
+    }
+  },
+  "backToDashboard": "Späť na dashboard",
+  "noDevicesYet": "Zatiaľ žiadne zariadenia",
+  "serverError": "Chyba servera: {code}",
+  "@serverError": {
+    "placeholders": {
+      "code": {"type": "int"}
+    }
+  },
+  "plcSubtitle": "Ovládanie PLC zariadení",
+  "noCamera": "Žiadna kamera nie je dostupná",
+  "cameraError": "Chyba kamery: {error}",
+  "@cameraError": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "selectedArucoId": "Vybrané ArUco ID: {id}",
+  "@selectedArucoId": {
+    "placeholders": {
+      "id": {"type": "int"}
+    }
+  },
+  "continueBtn": "Pokračovať",
+  "arucoIdLabel": "ArUco ID",
+  "descriptionLabel": "Popis",
+  "locationLabel": "Umiestnenie",
+  "markerSize": "Veľkosť: {size} px²",
+  "@markerSize": {
+    "placeholders": {
+      "size": {"type": "String"}
+    }
+  },
+  "checkingDevice": "Overujem zariadenie…",
+  "deviceFoundNavigating": "Zariadenie nájdené, otváram ovládanie…",
+  "roleOperator": "Operátor",
+  "roleAdmin": "Administrátor",
+  "roleManager": "Manažér",
+  "roleMaintenance": "Údržba",
+  "noPermission": "Na túto akciu nemáte oprávnenie",
+  "userManagement": "Správa používateľov",
+  "userManagementDesc": "Schvaľovanie a správa účtov",
+  "pendingApproval": "Čakajúce na schválenie",
+  "approvedUsers": "Schválení používatelia",
+  "approve": "Schváliť",
+  "reject": "Zamietnuť",
+  "selectRole": "Zvoľte rolu",
+  "userApproved": "Používateľ schválený",
+  "userRejected": "Používateľ zamietnutý",
+  "noPendingUsers": "Žiadne čakajúce žiadosti",
+  "accountPendingApproval": "Účet čaká na schválenie administrátorom",
+  "registrationSent": "Registrácia odoslaná, čakajte na schválenie",
+  "deviceFree": "Zariadenie je voľné",
+  "loginToDevice": "Prihlásiť sa na zariadenie",
+  "loginToDeviceConfirm": "Chcete sa prihlásiť na zariadenie {name} (ArUco {id})?",
+  "@loginToDeviceConfirm": {
+    "placeholders": {
+      "name": {"type": "String"},
+      "id": {"type": "int"}
+    }
+  },
+  "deviceOccupied": "Zariadenie je obsadené",
+  "deviceOccupiedBy": "Na zariadení je prihlásený:\n{email} ({role})",
+  "@deviceOccupiedBy": {
+    "placeholders": {
+      "email": {"type": "String"},
+      "role": {"type": "String"}
+    }
+  },
+  "overrideSession": "Prevziať zariadenie",
+  "maintenanceLocked": "Zariadenie je uzamknuté používateľom údržby a nemôže byť prevzaté",
+  "logoutFromDevice": "Odhlásiť sa zo zariadenia",
+  "logoutFromDeviceConfirm": "Naozaj sa chcete odhlásiť zo zariadenia?",
+  "logoutFromDeviceSuccess": "Odhlásenie zo zariadenia úspešné",
+  "loginToDeviceSuccess": "Prihlásenie na zariadenie úspešné",
+  "loginToDeviceFailed": "Prihlásenie na zariadenie zlyhalo",
+  "settings": "Nastavenia",
+  "settingsDesc": "Jazyk, pripojenie k serveru",
+  "language": "Jazyk",
+  "slovak": "Slovenčina",
+  "english": "Angličtina",
+  "backendUrl": "Adresa servera",
+  "backendUrlHint": "http://192.168.1.142:8000",
+  "save": "Uložiť",
+  "saved": "Uložené",
+  "backendUrlSaved": "Adresa servera uložená. Reštartujte aplikáciu.",
+  "invalidUrl": "Zadajte platnú URL adresu (http://...)",
+  "addUser": "Pridať používateľa",
+  "editRole": "Zmeniť rolu",
+  "deleteUser": "Odstrániť používateľa",
+  "deleteUserConfirm": "Naozaj chcete odstrániť používateľa {email}?",
+  "@deleteUserConfirm": {
+    "placeholders": {
+      "email": {"type": "String"}
+    }
+  },
+  "delete": "Odstrániť",
+  "userDeleted": "Používateľ odstránený",
+  "userCreated": "Používateľ vytvorený",
+  "roleChanged": "Rola zmenená",
+  "userAlreadyExists": "Používateľ s týmto e-mailom už existuje",
+  "resetPassword": "Resetovať heslo",
+  "resetPasswordConfirm": "Zadajte nové dočasné heslo pre {email}. Používateľ si bude musieť heslo zmeniť pri ďalšom prihlásení.",
+  "@resetPasswordConfirm": {
+    "placeholders": {
+      "email": {"type": "String"}
+    }
+  },
+  "newPassword": "Nové heslo",
+  "passwordReset": "Heslo bolo resetované",
+  "changePassword": "Zmena hesla",
+  "changePasswordMessage": "Vaše heslo bolo resetované administrátorom. Zadajte si nové heslo.",
+  "newPasswordRequired": "Nové heslo je povinné",
+  "newPasswordTooShort": "Heslo musí mať aspoň 6 znakov",
+  "passwordChanged": "Heslo bolo zmenené",
+  "passwordChangeFailed": "Zmena hesla zlyhala",
+  "welcome": "Vitajte",
+  "editUser": "Upraviť používateľa",
+  "userUpdated": "Používateľ aktualizovaný",
+  "oldPassword": "Aktuálne heslo",
+  "oldPasswordRequired": "Aktuálne heslo je povinné",
+  "oldPasswordIncorrect": "Aktuálne heslo nie je správne",
+  "confirmPassword": "Potvrdenie nového hesla",
+  "confirmPasswordRequired": "Potvrdenie hesla je povinné",
+  "passwordsDoNotMatch": "Heslá sa nezhodujú",
+  "conveyorBelt": "Dopravníkový pás",
+  "beltStatus": "Stav pásu",
+  "runningForward": "Beží vpred",
+  "runningBackward": "Beží vzad",
+  "stopped": "Zastavený",
+  "sensors": "Senzory",
+  "sensor1": "Senzor 1",
+  "sensor2": "Senzor 2",
+  "sensorFree": "Voľný",
+  "sensorBlocked": "Prerušený",
+  "startForward": "Štart vpred",
+  "startBackward": "Štart vzad",
+  "stop": "Stop",
+  "modeAuto": "Automatický",
+  "modeManual": "Manuálny",
+  "mode": "Režim",
+  "stopActive": "STOP AKTÍVNY",
+  "startCycle": "Štart cyklu",
+  "manualControl": "Manuálne ovládanie",
+  "stateIdle": "Čakám",
+  "stateForward": "Vpred",
+  "stateDwell": "Pauza",
+  "stateBackward": "Vzad",
+  "stateEject": "Vysúvanie",
+  "stateUnknown": "Neznámy",
+  "autoState": "Stav",
+  "forward": "Vpred",
+  "backward": "Vzad",
+  "assistant": "Asistent",
+  "assistantWelcome": "Ahoj! Ako ti môžem pomôcť?",
+  "assistantHint": "Napíš správu…",
+  "plexoIntro": "Ahoj! Som **PLEXO**, tvoj priemyselný asistent pre Scan2Control.\n\nMôžem ti pomôcť s:\n- Otázkami o zariadeniach a ich aktuálnom stave\n- Riešením porúch a odstraňovaním závad\n- Postupmi údržby\n- Technickou dokumentáciou\n\nAko ti môžem dnes pomôcť?",
+  "knowledgeBase": "Databáza vedomostí",
+  "knowledgeBaseDesc": "Správa vedomostí pre asistenta",
+  "kbAddEntry": "Pridať záznam",
+  "kbEditEntry": "Upraviť záznam",
+  "kbDeleteEntry": "Odstrániť záznam",
+  "kbDeleteConfirm": "Naozaj chcete odstrániť záznam \"{title}\"?",
+  "@kbDeleteConfirm": {
+    "placeholders": {
+      "title": {"type": "String"}
+    }
+  },
+  "kbTitle": "Názov",
+  "kbContent": "Obsah",
+  "kbDevice": "Zariadenie (linka)",
+  "kbAllDevices": "Všetky zariadenia",
+  "kbUploadTxt": "Nahrať .txt súbor",
+  "kbEntrySaved": "Záznam uložený",
+  "kbEntryDeleted": "Záznam odstránený",
+  "kbEmpty": "Zatiaľ žiadne záznamy",
+  "addDevice": "Pridať zariadenie",
+  "addDeviceScanTitle": "Naskenujte ArUco identifikátor",
+  "addDeviceScanDesc": "Naskenujte ArUco identifikátor, ktorý bude priradený novému zariadeniu",
+  "addDeviceFormTitle": "Nové zariadenie",
+  "addDeviceName": "Názov zariadenia",
+  "addDeviceNameRequired": "Názov je povinný",
+  "addDeviceDescription": "Popis",
+  "addDeviceLocation": "Umiestnenie",
+  "addDeviceArucoAssigned": "ArUco ID: {id}",
+  "@addDeviceArucoAssigned": {
+    "placeholders": {
+      "id": {"type": "int"}
+    }
+  },
+  "addDeviceCreated": "Zariadenie bolo vytvorené",
+  "addDeviceFailed": "Nepodarilo sa vytvoriť zariadenie",
+  "addDeviceArucoTaken": "ArUco ID {id} je už priradené inému zariadeniu",
+  "@addDeviceArucoTaken": {
+    "placeholders": {
+      "id": {"type": "int"}
+    }
+  },
+  "unregisteredDevice": "Neregistrované zariadenie",
+  "noVariablesConfigured": "Pre toto zariadenie nie sú nakonfigurované premenné",
+  "addDeviceVarsTitle": "Konfigurácia premenných",
+  "addDeviceVarsDesc": "Definujte vstupy a výstupy zariadenia",
+  "addVariable": "Pridať premennú",
+  "editVariable": "Upraviť premennú",
+  "variableName": "Názov premennej (MQTT)",
+  "variableNameHint": "napr. temperature",
+  "variableNameRequired": "Názov premennej je povinný",
+  "variableLabel": "Zobrazovaný názov",
+  "variableLabelRequired": "Názov je povinný",
+  "variableType": "Typ",
+  "variableGroup": "Skupina",
+  "variableGroupHint": "napr. sensors, control",
+  "variableUnit": "Jednotka",
+  "variableUnitHint": "napr. °C, RPM, bar",
+  "variableMin": "Min hodnota",
+  "variableMax": "Max hodnota",
+  "variableCommandName": "Názov príkazu",
+  "variableCommandHint": "MQTT príkaz (voliteľné)",
+  "variableEnumValues": "Hodnoty enumu",
+  "variableEnumKey": "Kľúč",
+  "variableEnumLabel": "Popis",
+  "addEnumValue": "Pridať hodnotu",
+  "typeBoolInput": "Booleovský indikátor",
+  "typeBoolOutput": "Booleovský prepínač",
+  "typeFloatInput": "Číselný displej",
+  "typeIntOutput": "Číselné ovládanie",
+  "typeEnumInput": "Stavový indikátor",
+  "typeEnumOutput": "Výberový zoznam",
+  "skipVariables": "Preskočiť (nastaviť neskôr)",
+  "nextStep": "Ďalej",
+  "manualEntry": "Zadať ID ručne",
+  "generateCode": "Generovať identifikátor",
+  "generatingCode": "Hľadám voľné ID…",
+  "arucoGeneratedId": "Vygenerované ArUco ID: {id}",
+  "@arucoGeneratedId": {
+    "placeholders": {
+      "id": {"type": "int"}
+    }
+  },
+  "downloadPng": "Stiahnuť PNG",
+  "downloadStl": "Stiahnuť STL (3D)",
+  "useThisCode": "Použiť tento identifikátor",
+  "fileSaved": "Uložené: {path}",
+  "@fileSaved": {
+    "placeholders": {
+      "path": {"type": "String"}
+    }
+  },
+  "savedToGallery": "PNG uložené do galérie",
+  "savedToDownloads": "STL uložené do Stiahnutých: {filename}",
+  "@savedToDownloads": {
+    "placeholders": {
+      "filename": {"type": "String"}
+    }
+  },
+  "downloadFailed": "Stiahnutie zlyhalo",
+  "noIdAvailable": "Všetky ArUco ID (0–249) sú obsadené",
+  "manualEntryTitle": "Zadajte ArUco ID",
+  "manualEntryHint": "ArUco ID (0–249)",
+  "manualEntryInvalid": "Zadajte číslo od 0 do 249",
+  "confirm": "Potvrdiť",
+  "commandLogs": "Logy príkazov",
+  "commandLogsDesc": "História príkazov odoslaných na zariadenia",
+  "commandLogsEmpty": "Zatiaľ žiadne logy príkazov",
+  "commandLogsDevice": "Zariadenie",
+  "commandLogsUser": "Používateľ",
+  "commandLogsCommand": "Príkaz",
+  "commandLogsTime": "Čas",
+  "commandLogsPeriod": "Obdobie",
+  "commandLogsPeriodAll": "Celé obdobie",
+  "commandLogsPeriod1h": "1 hodina",
+  "commandLogsPeriod6h": "6 hodín",
+  "commandLogsPeriod12h": "12 hodín",
+  "commandLogsPeriod1d": "1 deň",
+  "commandLogsPeriod3d": "3 dni",
+  "commandLogsPeriod7d": "7 dní",
+  "commandLogsPeriod14d": "14 dní",
+  "commandLogsPeriod30d": "30 dní",
+  "commandLogsSource": "Zdroj",
+  "commandLogsSuccess": "Úspešný",
+  "commandLogsFailed": "Neúspešný",
+  "commandLogsAllDevices": "Všetky zariadenia",
+  "trueLabelField": "Popis pre TRUE",
+  "falseLabelField": "Popis pre FALSE",
+  "editDeviceSettings": "Nastavenia zariadenia",
+  "deleteDevice": "Odstrániť zariadenie",
+  "deleteDeviceConfirm": "Naozaj chcete odstrániť zariadenie \"{name}\"? Táto akcia je nevratná.",
+  "@deleteDeviceConfirm": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "deviceDeleted": "Zariadenie odstránené",
+  "deviceDeleteFailed": "Nepodarilo sa odstrániť zariadenie",
+  "assistantUrl": "URL adresa asistenta",
+  "assistantUrlHint": "http://192.168.1.142:8100",
+  "requestFailed": "Požiadavka zlyhala: {code}",
+  "@requestFailed": {
+    "placeholders": {
+      "code": {"type": "int"}
+    }
+  },
+  "statsMachines": "Zariadenia",
+  "statsUsers": "Používatelia",
+  "statsOnline": "online",
+  "statsOffline": "offline",
+  "activeUser": "Aktívny: {name}",
+  "@activeUser": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "profile": "Profil",
+  "profileSaved": "Profil uložený",
+  "groupMode": "Režim",
+  "groupStatus": "Stav",
+  "groupBelt": "Pás",
+  "groupSensors": "Senzory",
+  "groupControl": "Ovládanie"
+}

@@ -1,0 +1,2251 @@
+\section{Analýza existujúcich riešení}\label{sec:existing_solutions}
+
+Trh s~priemyselnými softvérovými platformami ponúka viacero riešení
+umožňujúcich vizualizáciu a ovládanie výrobných liniek. Väčšina z~nich
+vychádza z~tradičného modelu \acrshort{scada}/\acrshort{hmi} a postupne sa
+rozširuje o~mobilný prístup, cloudovú konektivitu a v~niektorých prípadoch aj
+o~prvky umelej inteligencie. Nasledujúci prehľad analyzuje štyri významné
+komerčné platformy. Posudzované sú nasledujúce funkcionality: mobilný prístup
+k~výrobným linkám, identifikácia fyzických liniek, nasadenie na edge, otvorenosť
+platformy a integrácia \acrshort{ai} asistenta schopného pracovať s~technickou
+dokumentáciou.
+
+\subsection{Siemens WinCC Unified}
+
+\acrshort{scada} systém \textit{SIMATIC WinCC Unified PC} od spoločnosti Siemens je
+vizualizačná platforma integrovaná do prostredia TIA Portal, navrhnutá na
+zjednotenie \acrshort{ot} a \acrshort{it} dát v~rámci jedného konzistentného
+systému~\cite{t00}. Platforma je škálovateľná od jedného zariadenia
+až po rozsiahle distribuované systémy s~prakticky neobmedzeným počtom zariadení.
+
+Prístup k~prevádzkovým dátam je zabezpečený cez webové rozhranie
+\acrshort{html}5, ktoré umožňuje vzdialené monitorovanie z~prehliadača bez
+inštalácie klientskej aplikácie. Platforma obsahuje archív pre dlhodobé
+ukladanie dát a podporuje redundanciu pre vysokú dostupnosť systému.
+
+Siemens v~rámci TIA Portal ekosystému ponúka aj nástroj \textit{Engineering
+      Copilot TIA Standard}~\cite{t01}. Ide o generatívneho \acrshort{ai} asistenta
+pripojeného priamo k~TIA Portal. Tento nástroj dokáže generovať kód
+\acrshort{plc} v~jazyku SCL, vytvárať testy, konfigurovať \acrshort{hmi}
+obrazovky a odpovedať na otázky na základe dokumentácie TIA Portal. Jeho
+zameranie je však výlučne na fázu návrhu a pomáha programátorom pri
+programovaní a konfigurácii, nie operátorovi počas prevádzky.
+
+Z~pohľadu našej práce sú kľúčové tieto body:
+
+\begin{itemize}
+      \item \textbf{Mobilný prístup:} Webové rozhranie je dostupné cez prehliadač,
+            nie je to natívna mobilná aplikácia. Interakcia nie je optimalizovaná
+            pre dotykové ovládanie.
+      \item \textbf{Identifikácia zariadení:} Platforma nepodporuje skenovanie
+            unikátnych identifikátorov, operátor sa naviguje
+            manuálne.
+      \item \textbf{\acrshort{ai} asistent pre obsluhu:} Engineering Copilot je nástroj pre
+            programátorov, nie pre operátorov. Neposkytuje kontextovú pomoc na základe
+            znalostnej bázy zariadení počas prevádzky.
+      \item \textbf{Licenčný model:} Proprietárny, viazaný na ekosystém Siemens,
+            vyžaduje TIA Portal licencie.
+\end{itemize}
+
+\subsection{Ignition Perspective}
+
+Ignition \acrshort{scada} od spoločnosti Inductive Automation je modulárna
+platforma postavená na otvorených \acrshort{it} štandardoch -- \acrshort{sql},
+Python, \acrshort{mqtt} a \acrshort{opcua}. Jej kľúčovou vlastnosťou je
+licenčný model bez obmedzenia počtu tagov, klientov a pripojení, čo ju odlišuje
+od väčšiny konkurenčných riešení účtujúcich za každé zariadenie~\cite{t02}.
+
+Platforma komunikuje s~\acrshort{plc} od Allen-Bradley, Siemens, Mitsubishi,
+Modbus a ďalšími prostredníctvom vstavaných ovládačov a zabudovaného
+\acrshort{opcua} servera. Ignition Gateway beží na štandardnom serveri a
+škálovateľnosť je riešená architektúrou hub-and-spoke, kde centrálny gateway
+koordinuje viaceré odľahčené inštancie.
+
+Modul \textit{Perspective} poskytuje plnohodnotné webové rozhranie na báze
+\acrshort{html}5, prístupné z~akéhokoľvek zariadenia bez inštalácie klientskej
+aplikácie. Vizualizačné komponenty sú responzívne a optimalizované pre dotykové
+ovládanie na tabletoch a smartfónoch. K~dispozícii je aj mobilná aplikácia
+\textit{Ignition Perspective App}.
+
+Pre nasadenie na edge zariadeniach Inductive Automation ponúka \textit{Ignition
+      Edge}. Ide o odľahčenú verziu s archívom (35 dní lokálneho ukladania), podporou
+\acrshort{mqtt} Sparkplug pre synchronizáciu dát na centrálny gateway a
+možnosťou tvorby \acrshort{rest} \acrshort{api} priamo na edge zariadení.
+Ignition Edge teda plní úlohu premostenia medzi fyzickými
+zariadeniami a vyššími systémovými vrstvami~\cite{t03}.
+
+Z~pohľadu našej práce sú kľúčové tieto body:
+
+\begin{itemize}
+      \item \textbf{Mobilný prístup:} Modul Perspective poskytuje responzívne
+            webové rozhranie aj mobilnú aplikáciu a teda dotykové ovládanie
+            je plne podporované.
+      \item \textbf{Identifikácia zariadení:} Platforma natívne nepodporuje
+            skenovanie unikátnych identifikátorov. Identifikácia pomocou \acrshort{qr} identifikátorov je
+            technicky realizovateľná vlastnými Pythonskými skriptmi, avšak
+            nejde o~štandardnú funkciu platformy.
+      \item \textbf{Edge nasadenie:} Ignition Edge umožňuje distribuované
+            nasadenie priamo na priemyselných zariadeniach s~lokálnou
+            archiváciou a synchronizáciou dát.
+      \item \textbf{\acrshort{ai} asistent:} Platforma neobsahuje vstavanú funkciu
+            \acrshort{ai} asistenta ani správu znalostnej bázy. Skriptovacie
+            rozhranie v~Pythone by technicky umožnilo volanie externých
+            \acrshort{llm} \acrshort{api}, avšak bez natívnej podpory.
+      \item \textbf{Licenčný model:} Licencia na Gateway bez obmedzenia
+            počtu klientov. Jednotlivé moduly ako Perspective, Alarming,
+            Reporting sa licencujú samostatne.
+\end{itemize}
+
+\subsection{Tulip}
+
+Tulip je cloudová no-code platforma pre frontline operácie vo výrobnom sektore,
+ktorá umožňuje vytvárať priemyselné aplikácie prostredníctvom vizuálneho
+drag-and-drop editora bez nutnosti programovania~\cite{t04}. Platforma je
+orientovaná na digitalizáciu manuálnych výrobných procesov -- sledovanie
+výrobných krokov, zber dát z~pracovísk, kontrolu kvality, vizuálne pracovné
+inštrukcie a sledovateľnosť výroby.
+
+Licenčný model Tulip je účtovaný za interface (zariadenie spúšťajúce Tulip
+Player). Základný plán \textit{Essentials} zahŕňa aplikácie na mobiloch,
+tabletoch, dotykových obrazovkách a nositeľných zariadeniach, pričom vyššie
+plány (\textit{Professional}, \textit{Enterprise}) pridávajú edge konektivitu
+či pokročilú správu rolí.
+
+Pripojenie k~priemyselným zariadeniam je realizované použitím doplnkového modulu
+\textit{Machine Monitoring} s~podporou \acrshort{opcua}, \acrshort{mqtt} a
+Node-RED. Aplikácia beží vo webovom prehliadači na tabletoch alebo iných
+zariadeniach umiestnených na pracoviskách.
+
+V~roku 2024 Tulip uzavrel strategickú spoluprácu s~Amazon Web Services a
+predstavil funkciu \textit{Frontline Copilot}~\cite{t05}, postavenú na
+platforme Amazon Bedrock. Frontline Copilot umožňuje operátorom diagnostikovať
+výrobné dáta, hľadať v~nich vzory a vytvárať aplikácie bez kódu s~pomocou
+generatívnej \acrshort{ai}. Systém pracuje s~reálnymi výrobnými dátami
+zozbieranými v~rámci platformy.
+
+Z~pohľadu našej práce sú kľúčové tieto body:
+
+\begin{itemize}
+      \item \textbf{Mobilný prístup:} Aplikácie sú webové a responzívne,
+            spustiteľné na mobiloch, tabletoch aj dotykových obrazovkách.
+      \item \textbf{Identifikácia zariadení:} Platforma podporuje skenovanie
+            čiarových identifikátorov a \acrshort{qr} identifikátorov pre identifikáciu materiálov
+            a produktov, avšak nie pre priame spárovanie s~konkrétnym
+            zariadením.
+      \item \textbf{Edge nasadenie:} Edge konektivita (\acrshort{opcua}, \acrshort{mqtt},
+            Node-RED) je dostupná ako platený doplnok, aplikačná logika
+            a dáta sú hostované v~cloude.
+      \item \textbf{\acrshort{ai} asistent:} Frontline Copilot poskytuje generatívnu
+            \acrshort{ai} na analýzu výrobných dát a asistenciu operátorom.
+            Nejde však o~asistenta s~vlastnou znalostnou bázou technickej
+            dokumentácie zariadení. Funkcia pracuje primárne s~dátami
+            nazbieranými v~rámci platformy Tulip.
+      \item \textbf{Licenčný model:} \acrshort{saas} model účtovaný mesačne
+            za interface, cloudová závislosť môže byť problematická
+            v~prostrediach s~prísnymi požiadavkami na lokalizáciu dát.
+\end{itemize}
+
+\subsection{AVEVA InTouch Edge HMI}
+
+\textit{AVEVA Edge} je \acrshort{hmi}/\acrshort{scada} platforma od
+spoločnosti AVEVA, ktorá je členom skupiny Schneider Electric. Je navrhnutá pre nasadenie
+na priemyselných zariadeniach, priemyselných PC a edge zariadeniach
+s~minimálnymi hardvérovými nárokmi~\cite{t06}. Kľúčovým princípom platformy je
+heslo „develop once, deploy everywhere". Aplikácia sa navrhne raz v~prostredí
+AVEVA Edge Studio a nasadí na Windows alebo Linux, od malých embedded zariadení až po plnohodnotné \acrshort{scada} systémy.
+
+Platforma je interoperabilná s~väčšinou priemyselných zariadení prostredníctvom
+vstavaných ovládačov a natívnej podpory \acrshort{opcua}. Vzdialený prístup je
+zabezpečený webovým rozhraním založeným na \acrshort{html}5, čo umožňuje
+sledovanie a ovládanie zo smartfónov, tabletov a priemyselných panelov bez
+inštalácie klienta.
+
+V~oblasti priemyselnej \acrshort{ai} AVEVA rozvíja samostatnú platformu
+\textit{Industrial AI for Operations}, ktorá využíva aktuálne aj
+historické dáta naprieč prevádzkou, dodávateľským reťazcom a plánovaním na
+odhaľovanie skrytých nedostatkov v efektivite a predikciu výpadkov~\cite{t07}. Táto
+\acrshort{ai} vrstva je však cielená na podnikovú úroveň, optimalizáciu
+procesov a prediktívnu údržbu. Nie je cieľom poskytovať kontextovú asistenciu
+obsluhe priamo pri zariadení.
+
+Z~pohľadu našej práce sú kľúčové tieto body:
+
+\begin{itemize}
+      \item \textbf{Mobilný prístup:} \acrshort{html}5 webové rozhranie prístupné
+            zo smartfónov a tabletov, nie je to natívna mobilná aplikácia.
+      \item \textbf{Identifikácia zariadení:} Platforma nepodporuje
+            skenovanie unikátnych identifikátorov pre spárovanie
+            operátora so zariadením.
+      \item \textbf{Edge nasadenie:} Natívna podpora, AVEVA Edge je
+            priamo navrhnutý pre beh na edge zariadeniach vrátane
+            Linux systémov s nižšími hardvérovými prostriedkami.
+      \item \textbf{\acrshort{ai} asistent:} Industrial AI for Operations je
+            analytická platforma na podnikovej úrovni zameraná na
+            prediktívnu údržbu a optimalizáciu procesov. Neposkytuje
+            kontextovú asistenciu obsluhe na základe znalostnej bázy
+            dokumentácie konkrétnych zariadení.
+      \item \textbf{Licenčný model:} Proprietárny, licencie sa aktivujú
+            cez AVEVA web portál na základe sériového čísla a hardvérového
+            identifikátora.
+\end{itemize}
+
+\subsection*{Zhrnutie analýzy}
+
+Tabuľka~\ref{tab:existing_solutions} sumarizuje kľúčové vlastnosti
+porovnávaných platforiem vzhľadom na mobilný prístup, identifikáciu zariadení,
+edge nasadenie a integráciu \acrshort{ai} asistenta s~vlastnou znalostnou bázou.
+
+\begin{table}[h]
+      \centering
+      \caption{Porovnanie existujúcich riešení}
+      \label{tab:existing_solutions}
+      \renewcommand{\arraystretch}{1.3}
+      \begin{tabular}{lcccc}
+            \hline
+            \textbf{Vlastnosť}                          &
+            \textbf{\shortstack{WinCC\\Unified}}        &
+            \textbf{\shortstack{Ignition\\Perspective}} &
+            \textbf{Tulip}                              &
+            \textbf{\shortstack{AVEVA\\InTouch}}                                            \\
+            \hline
+            Natívna mobilná aplikácia                   & Nie & Áno       & Nie       & Nie \\
+            Identifikácia zariadení                     & Nie & Nie       & Čiastočne & Nie \\
+            Edge nasadenie                              & Áno & Áno       & Čiastočne & Áno \\
+            \acrshort{ai} asistent s~vlastnou \acrshort{kb}        & Nie & Nie       & Nie       & Nie \\
+            Open{-}source                          & Nie & Čiastočne & Nie       & Nie \\
+            \hline
+      \end{tabular}
+      \vspace{0.3em}
+
+      \raggedright
+      \footnotesize
+\end{table}
+
+Z~porovnania vyplýva, že existujúce komerčné platformy poskytujú rôznu mieru
+mobilného prístupu k~priemyselným systémom, avšak ani jedna z~nich neintegruje
+\acrshort{ai} asistenta schopného odpovedať na otázky obsluhy na základe
+vlastnej znalostnej bázy technickej dokumentácie. Väčšina platforiem sa
+orientuje na vizualizáciu a vzdialený prístup k~procesným dátam. Pričom podpora
+operátora, teda schopnosť systému aktívne pomáhať pri riešení prevádzkových
+situácií prostredníctvom práce s~dokumentáciou, zostáva nepokrytou oblasťou.
+
+Rovnako identifikácia fyzických zariadení prostredníctvom vizuálnych
+identifikátorov s~automatickým načítaním kontextu pre dané zariadenie nie je
+štandardnou funkciou žiadnej z~analyzovaných platforiem. Operátori sú naďalej
+odkázaní na manuálnu navigáciu cez menu, čo spomaľuje prístup k~informáciám a
+zvyšuje pravdepodobnosť interakcie s~nesprávnym zariadením.
+
+Tieto identifikované medzery v~súčasnej ponuke komerčných riešení tvoria základ
+pre návrh systému prezentovaného v~neskorších kapitolách tejto práce.
+
+\section{Prehľad technológií pre vývoj aplikácií a priemyselnú komunikáciu}
+
+Moderné priemyselné aplikácie nestoja na jednej technológii. Sú výsledkom
+starostlivo zvolenej skladačky nástrojov, kde každá vrstva plní svoju úlohu.
+Mobilné rozhranie reaguje na pokyny operátora, backendová vrstva spracúva
+množstvo súbežných udalostí zo zariadení a pokyny prichádzajúce z mobilnej
+aplikácie.
+
+Kľúčovou výzvou je pritom premostenie dvoch oddelených svetov. \acrshort{ot}
+označuje svet priemyselného riadenia a teda \acrshort{plc} automaty, senzory,
+pohony a ostatné zariadenia. \acrshort{it} je naopak svet softvéru, sietí a
+aplikácií určených na spracovanie a prenos informácií. Tieto dva svety dlho
+fungovali oddelene, každý s~vlastnými protokolmi a prioritami. Priemyselné
+aplikácie v~kontexte Industry~4.0 ich spájajú práve cez
+komunikačnú vrstvu, napríklad pomocou protokolov \acrshort{mqtt} alebo
+\acrshort{opcua}.
+
+Nasledujúci prehľad mapuje najpoužívanejšie technológie a ich typické
+uplatnenie.
+
+\subsection{Frontendové technológie}
+
+Výber frameworku pre mobilnú aplikáciu patrí k~zásadným architektonickým
+rozhodnutiam. Z prehľadu moderných frameworkov vyplýva, že voľba nie je len
+technická, ale priamo ovplyvňuje rýchlosť vývoja, výkon aplikácie, dlhodobé
+náklady na údržbu a dostupnosť vývojárov~\cite{t08}. Nasledujúci prehľad
+stručne opisuje najrozšírenejšie spôsoby vývoja frontendu, resp. vybrané
+používané frameworky.
+
+\textbf{Natívny vývoj} (Swift/SwiftUI pre iOS, Kotlin pre Android) poskytuje
+maximálny výkon a priamy prístup k~hardvérovým funkciám zariadenia. Jeho
+nevýhodou je nutnosť paralelného vývoja a údržby dvoch samostatných kódových
+základní, čo zvyšuje celkové náklady na vývoj.
+
+\textbf{React Native} od spoločnosti Meta umožňuje zdieľanie logiky aplikácie
+medzi platformami pomocou JavaScriptu, pričom \acrshort{ui} vykresľuje použitím
+natívnych komponentov systému. React Native má silný ekosystém, avšak pri
+výkonnostne náročných operáciách môžu nastať obmedzenia spôsobené
+prechodom cez natívne rozhranie.
+
+\textbf{Flutter} od spoločnosti Google využíva jednotnú kódovú základňu
+v~jazyku Dart a vlastný vykresľovací engine, ktorý zaručuje konzistentné
+vizuálne výstupy na všetkých platformách bez závislosti na systémových
+komponentoch. Dosahuje výkon blízky natívnym aplikáciám vďaka
+\acrshort{aot} kompilácii.
+
+\textbf{Webové frameworky} (React, Angular, Vue) umožňujú prístup
+z~ľubovoľného zariadenia s~prehliadačom bez inštalácie. Pre priemyselné
+aplikácie je ich hlavným obmedzením bezpečnostný sandbox prehliadača,
+ktorý sťažuje priamu komunikáciu s~lokálnym hardvérom a priemyselnými
+rozhraniami.
+
+\subsection{Backendové technológie}
+Backend tvorí jadro systému, spracúva požiadavky, komunikuje s~databázami a
+sprostredkováva tok dát medzi \acrshort{plc} a klientskymi aplikáciami. Výber
+frameworku pre tvorbu backendu závisí od požiadaviek na výkon, dostupnosť
+\acrshort{ai}/\acrshort{ml} knižníc a dlhodobú udržateľnosť~\cite{t09}. Pozrime
+sa na vybrané možnosti, ktoré sa často používajú pre ich jednoduchosť, výkon
+alebo ekosystém knižníc.
+
+\textbf{Django} je framework s~filozofiou „batteries included“ a
+obsahuje vstavaný administrátorský panel, správu relácií a ORM vrstvu. Je vhodný
+pre dátovo náročné aplikácie a rýchly vývoj, avšak jeho monolitická
+architektúra ho robí menej vhodným pre mikroslužby.
+
+\textbf{Node.js s~Express/NestJS} umožňuje použiť JavaScript aj pre backend.
+Node.js vyniká pri aplikáciách s~vysokou frekvenciou krátkych I/O operácií, avšak nie je vhodný pre výpočtovo náročné úlohy
+blokujúce event loop. Nadstavba NestJS pridáva štruktúru TypeScript pre
+väčšie projekty.
+
+\textbf{Python s~frameworkmi Flask/FastAPI} dominuje v~oblasti
+\acrshort{ai} a \acrshort{ml} vďaka bohatému ekosystému knižníc ako PyTorch, Scikit-learn,
+LangChain. Flask je minimalistický a flexibilný, FastAPI využíva asynchrónne
+\acrshort{asgi} a automaticky generuje OpenAPI dokumentáciu na základe typových anotácií.
+
+\textbf{Go s Gin/Fiber} je kompilovaný jazyk s nízkymi nárokmi na \acrshort{ram} a \acrshort{cpu} a predvídateľnou
+latenciou. Je vhodný pre mikroslužby, edge nasadenia a výkonnostne
+kritické systémy, avšak jeho ekosystém pre \acrshort{ai}/\acrshort{ml} je výrazne
+menší oproti Pythonu.
+
+\begin{table}[h]
+      \centering
+      \caption{Backendové frameworky podľa scenára nasadenia~\cite{t09}}
+      \label{tab:backend_frameworks}
+      \begin{tabular}{ll}
+            \hline
+            \textbf{Scenár použitia}  & \textbf{Odporúčaný framework} \\
+            \hline
+            MVP/Startup               & Node.js, Django, FastAPI      \\
+            Podnikové mikroslužby     & Spring Boot, Go, NestJS       \\
+            Aplikácie s~\acrshort{ai} & Django, FastAPI, Node.js      \\
+            Vysoká záťaž/real-time    & Gin, Fiber, Node.js           \\
+            \hline
+      \end{tabular}
+\end{table}
+
+\subsection{Kontajnerizácia a edge architektúra}
+
+Cloudové spracovanie dát, kde sa všetky informácie odosielajú na vzdialené
+servery, čelí obmedzeniam v~podobe latencie, zaťaženia siete a bezpečnostných
+rizík pri prenose citlivých dát~\cite{t10}. Ako alternatíva sa presadzuje model
+\textit{edge computing}, kde sa dáta spracúvajú priamo pri zdroji a teda na
+lokálnom zariadení alebo v~blízkosti monitorovaného alebo ovládaného
+výrobného zariadenia. Edge zariadenia dokážu filtrovať a vyhodnocovať dáta lokálne, do
+cloudu sa odosielajú len relevantné výsledky, čo znižuje spotrebu prenosového
+pásma a zvyšuje odolnosť systému pri výpadku pripojenia.
+
+Edge computing a cloud sa navzájom nevylučujú, ale môžu spolupracovať
+v~hybridnom modeli, kde edge zabezpečuje takmer real-time spracovanie a cloud
+poskytuje dlhodobé ukladanie dát, pokročilú analytiku alebo koordináciu v
+prípade viacerých edge uzlov.
+
+\subsubsection{Docker a Docker Compose}
+
+Docker je otvorená platforma pre vývoj, distribúciu a spúšťanie
+aplikácií~\cite{t11}. Umožňuje baliť aplikáciu spolu so všetkými jej
+závislosťami do prenositeľného kontajnera, ktorý beží rovnako v~každom
+prostredí -- na vývojárskom počítači, v~testovacom prostredí aj na priemyselnom
+PC v~prevádzke. Kontajnery využívajú izoláciu na úrovni jadra Linuxu, sú
+výrazne viac odľahčené ako virtuálne stroje a umožňujú spúšťať viacero
+izolovaných aplikácií na jednom hosťovskom systéme súčasne.
+
+Zmena v~kóde si vyžaduje prenos len zmenenej vrstvy obrazu, nie celého systému,
+čo môže byť kľúčové pri aktualizáciách cez obmedzené priemyselné pripojenia.
+Docker Compose rozširuje tento koncept na celý aplikačný stack: backend,
+\acrshort{mqtt} broker, vektorová databáza a ďalšie služby môžu byť definované
+v~jednom konfiguračnom súbore a môžu sa spúšťať jedným príkazom.
+
+\subsection{Priemyselné komunikačné protokoly}
+
+Priemyselné komunikačné protokoly definujú spôsob, akým si zariadenia
+v~prevádzke vymieňajú dáta. Voľba vhodného protokolu
+ovplyvňuje výkon, interoperabilitu aj bezpečnosť celého riešenia.
+V~nasledujúcich podkapitolách sú stručne predstavené štyri najčastejšie
+protokoly, s~ktorými je možné sa v~priemyselnej praxi stretnúť.
+
+\subsubsection{\acrshort{opcua}}
+
+\acrshort{opcua} je platformovo nezávislá architektúra orientovaná na služby, vydaná v~roku 2008, ktorá integruje
+funkcionalitu predchádzajúcich OPC Classic špecifikácií do jedného
+rozšíriteľného frameworku. Štandard beží na rôznych hardvérových
+platformách, od priemyselných PC a \acrshort{plc} až po mikrokontroléry
+a cloudovú infraštruktúru. Podporuje operačné systémy Windows, Linux,
+Android a ďalšie~\cite{t12}.
+
+Model \acrshort{opcua} je objektovo orientovaný: dáta sú reprezentované
+hierarchicky ako uzly, objekty a premenné s~plnou sémantickou popisnosťou.
+Prístup k~dátam zahŕňa čítanie a zápis, odoberanie zmien, notifikácie na
+udalosti a volanie metód. Komunikácia je možná v~modeli klient-server aj
+\acrshort{pubsub}.
+
+Bezpečnosť je súčasťou návrhu: \acrshort{opcua} podporuje šifrovanie správ,
+podpisovanie, X.509 certifikáty pre autentifikáciu, sekvenčné pakety proti
+replay útokom a auditný log aktivít.
+
+\begin{itemize}
+      \item \textbf{Výhody:} Vstavaná kybernetická bezpečnosť, sémantický
+            popis dát, podpora klient-server aj \acrshort{pubsub} komunikácie,
+            spätná kompatibilita a platformová nezávislosť.
+      \item \textbf{Nevýhody:} Vysoká komplexnosť a vyššie nároky na
+            \acrshort{ram}/\acrshort{cpu} limitujú nasadenie.
+\end{itemize}
+
+\subsubsection{S7 Protokol}
+
+S7 komunikácia je proprietárny protokol spoločnosti Siemens určený na výmenu
+dát medzi \acrshort{plc} rady SIMATIC~\cite{t15}. Ide o~natívny komunikačný
+mechanizmus ekosystému TIA Portal, ktorý pracuje nad sieťami PROFINET alebo
+PROFIBUS DP. Na rozdiel od otvorených štandardov nie je S7 protokol verejne
+špecifikovaný a zariadenia tretích strán ho implementujú reverzným
+inžinierstvom.
+
+Komunikácia prebieha na princípe klient-server s~jednosmerne konfigurovanými
+alebo obojstranne konfigurovanými spojeniami.
+
+\begin{itemize}
+      \item \textbf{Výhody:} Jednoduchá konfigurácia v~prostredí TIA Portal,
+            natívna podpora v~celom ekosystéme, nízka latencia
+            v~homogénnych Siemens sieťach.
+      \item \textbf{Nevýhody:} Uzavretý, neštandardizovaný protokol bez
+            verejnej špecifikácie, obmedzená interoperabilita so zariadeniami
+            iných výrobcov.
+\end{itemize}
+
+\subsubsection{\acrshort{mqtt}}
+
+\acrshort{mqtt} je nenáročný a otvorený
+protokol typu klient-server s~modelom publish/subscribe, navrhnutý
+pre jednoduché použitie v~obmedzených prostrediach ako \acrshort{iot}
+a komunikácia medzi strojmi. Protokol beží nad TCP/IP
+a poskytuje obojsmerný tok správ s~minimálnou réžiou~\cite{t13}.
+
+Správy sa neposielajú priamo medzi zariadeniami. Klienti publikujú správy na
+témy (topics) na brokerovi, ostatní klienti sa môžu na tieto témy prihlásiť
+(subscribe) a dostávať správy bez potreby poznať ich pôvod.
+
+Protokol definuje tri úrovne \acrshort{qos} pre doručenie správ:
+\begin{itemize}
+      \item \textbf{\acrshort{qos} 0} -- správa je doručená najviac raz, bez potvrdenia
+      \item \textbf{\acrshort{qos} 1} -- správa je doručená aspoň raz, môžu nastať duplikáty
+      \item \textbf{\acrshort{qos} 2} -- správa je doručená práve raz, s~plným handshake protokolom
+\end{itemize}
+
+Ďalšou vlastnosťou je mechanizmus „Last Will and Testament“, správa,
+ktorú broker automaticky odošle ostatným klientom v~prípade neštandardného
+odpojenia klienta. Verzia \acrshort{mqtt} 5.0 pridáva rozšírené vlastnosti
+ako expirácia správ, aliasy tém a zlepšené hlásenie chýb.
+
+\begin{itemize}
+      \item \textbf{Výhody:} Minimálna réžia,
+            tri úrovne \acrshort{qos}, podpora „Last Will and Testament“, vhodnosť pre zariadenia
+            s~obmedzeným výkonom a sieťou.
+      \item \textbf{Nevýhody:} Nutnosť udržiavať bežiaci broker čo môže byť centrálny
+            bod zlyhania.
+\end{itemize}
+
+\subsubsection{Modbus \acrshort{tcp}}
+
+Modbus je komunikačný protokol vyvinutý spoločnosťou Modicon (dnes Schneider
+Electric) v~roku 1979 pre potreby priemyselných programovateľných automatov.
+Dnes je de facto štandardom v~priemyselnej automatizácii s~odhadovanými
+7~miliónmi nasadených uzlov~\cite{t14}. Modbus TCP/IP prenáša správy protokolu
+Modbus zabalené do TCP/IP rámcov, čím umožňuje nasadenie v~štandardných
+ethernetových sieťach bez potreby špeciálneho hardvéru.
+
+Protokol pracuje na princípe klient-server. Klient iniciuje požiadavky a server
+odpovedá.
+
+\begin{itemize}
+      \item \textbf{Výhody:} Jednoduchý a otvorený štandard bez licenčných poplatkov,
+            rozšírená podpora zariadení, minimálne nároky na zdroje, jednoduché ladenie.
+      \item \textbf{Nevýhody:} Chýba zabudovaná autentifikácia a šifrovanie,
+            obmedzený dátový model, žiadny mechanizmus notifikácie, teda
+            klient sa musí aktívne dopytovať na server.
+\end{itemize}
+
+\section{Prehľad technológií pre \acrshort{ai} asistentov}
+
+Donedávna sa operátor musel pri riešení nečakanej situácie spoľahnúť
+na technickú dokumentáciu alebo skúsenosti kolegov. Pokrok v~oblasti
+veľkých jazykových modelov a~techník ich prepájania s~doménovou znalostnou
+bázou otvoril alternatívu. Tou je interaktívny asistent, ktorý dokáže rovnaký
+obsah sprostredkovať formou dialógu v~prirodzenom jazyku. Aby takéto
+riešenie mohlo vzniknúť, treba si vysvetliť dve technológie -- veľké
+jazykové modely a~spôsob, ako im sprístupniť doménové znalosti.
+
+\subsection{Veľké jazykové modely a možnosti použitia}
+Veľké jazykové modely (\acrshort{llm}) sú kategóriou modelov hlbokého učenia
+trénovaných na obrovských množstvách textových dát, vďaka čomu sú schopné
+porozumieť prirodzenému jazyku a generovať text pre široké spektrum úloh
+~\cite{t16}. Ich základom je architektúra transformer s~mechanizmom
+seba-pozornosti, ktorý modelu umožňuje zachytiť vzťahy a~závislosti medzi
+slovami na rôznych miestach v~texte.
+
+Trénovanie prebieha na miliardách slov z~kníh, článkov a~webových stránok. Text
+je rozdelený na tokeny, každý token je zakódovaný ako vektor čísel tzv.
+embedding a~sieť sa iteratívne učí predpovedať nasledujúci token v~sekvencii.
+Výsledkom je model, ktorý si osvojil gramatické pravidlá, faktické znalosti aj
+spôsoby uvažovania.
+
+Z hľadiska použitia existujú dve základné možnosti~\cite{t17}. Prvou sú
+\textbf{cloudové modely prístupné cez \acrshort{api}} (napr.\ GPT‑4o, Claude,
+Gemini). Ide o~platené služby, kde poskytovateľ spravuje celú infraštruktúru
+a~model je dostupný okamžite bez nutnosti vlastného hardvéru. Druhou možnosťou
+sú \textbf{open‑source modely nasadené lokálne} (napr.\ Llama~3, Mistral), kde
+môže každý prevádzkovať model na vlastných serveroch alebo zariadeniach.
+Lokálne nasadenie je vhodné najmä v~prostrediach s~obmedzeným internetovým
+pripojením, prísnymi požiadavkami na ochranu dát alebo potrebou prevádzky bez
+závislosti od externých služieb.
+
+\newpage
+\subsection{Retrieval-Augmented Generation}
+
+\acrshort{llm} modely sú obmedzené na znalosti zachytené počas trénovania
+a~nemajú prístup k~aktuálnym ani doménovým informáciám.
+Retrieval-Augmented Generation (\acrshort{rag}) tento nedostatok rieši
+prepojením modelu s~externou znalostnou bázou bez nutnosti opätovného trénovania~\cite{t18}.
+\newline
+\begin{figure}[h]
+      \centering
+      \includegraphics[width=\textwidth]{img/basic_rag_pipeline.pdf}
+      \caption{Základný princíp RAG pipeline}
+      \label{fig:rag_pipeline}
+\end{figure}
+\newline
+Princíp fungovania je taký, že pri každej otázke používateľa retrieval model
+vyhľadá v~znalostnej báze relevantné úseky dokumentov, tie sa vložia do
+kontextu \acrshort{llm} spolu s~pôvodnou otázkou a~model na ich základe
+vygeneruje odpoveď. Znalostná báza je typicky uložená vo vektorovej databáze,
+kde sú dokumenty reprezentované ako číselné vektory (embeddingy) umožňujúce
+rýchle vyhľadávanie. Jednou z~populárnych \mbox{open-source}
+ vektorových databáz je
+ChromaDB. Je to ľahká databáza licencovaná pod Apache~2.0, ktorú možno
+prevádzkovať lokálne alebo aj v~cloudovom prostredí a~je priamo integrovaná
+s~frameworkmi LangChain a~LlamaIndex~\cite{t19}.
+
+Hlavné prínosy \acrshort{rag} oproti čistému \acrshort{llm} sú zníženie
+halucinácií dohľadaním odpovedí v~konkrétnych zdrojoch, prístup k~aktuálnym
+a~doménovým dátam a teda možnosť odkazovať na zdroj informácie priamo
+v~odpovedi.
+
+\subsection{\acrshort{ai} asistenti v priemyselnom prostredí}
+
+Priemyselné podniky čelia rastúcemu nedostatku kvalifikovaných pracovníkov
+a~potrebe rýchleho zaškolenia nových zamestnancov. Generatívni \acrshort{ai}
+asistenti môžu predstavovať súčasť riešenia tohto problému. Fungujú ako
+virtuálni mentori priamo na mieste, kde pracovníkom poskytujú okamžité odpovede
+v~prirodzenom jazyku na otázky o~postupoch, riešení porúch alebo špecifikáciách
+zariadení~\cite{t20}.
+
+Systém vie prepájať viaceré zdroje dát ako podnikové systémy, tréningové
+databázy, prevádzkové dáta a skladať z~nich kontextovo relevantnú odpoveď.
+Technická dokumentácia je tak prekladaná do zrozumiteľných pokynov
+prispôsobených skúsenostiam konkrétneho pracovníka. Výsledkom je potenciálne
+skrátenie času zaškoľovania, zníženie závislosti od rád seniornejších
+zamestnancov a~vyššia schopnosť prispôsobiť sa pri zavádzaní nových
+technológií.
+
+\section{Typy identifikátorov a ich použitie}
+
+Aby mohol používateľ mobilnej aplikácie pristupovať ku konkrétnej výrobnej
+linke, systém potrebuje spôsob, ako linku jednoznačne identifikovať.
+Manuálne vyhľadávanie zo zoznamu je v~prostredí s~väčším počtom takmer
+identických zariadení pomalé a~náchylné na omyl. Preto je vhodnejšie
+priradiť každej linke fyzický identifikátor umiestnený priamo na nej
+a~rozpoznať ho kamerou mobilného zariadenia. V~nasledujúcich podkapitolách
+sú zhrnuté tri kategórie identifikátorov, ktoré boli zvažované pri návrhu
+riešenia.
+
+\subsection{QR identifikátory}
+QR identifikátory sú dvojrozmerné maticové identifikátory optimalizované pre
+rýchle čítanie a vysokú hustotu dát. V zmysle použitia v priemysle sa využívajú
+najmä na identifikáciu objektov, kde sa vyžaduje uloženie komplexnejších
+informácií napr. URL adresy, sériové čísla alebo konfiguračné parametre. Ich
+výhodou je silná korekcia chýb, ktorá umožňuje prečítať identifikátor aj pri
+čiastočnom poškodení alebo znečistení povrchu.
+
+\begin{figure}[h]
+      \centering
+      \includegraphics[width=0.4\textwidth]{img/qrcode.png}
+      \caption{QR identifikátor so zakódovanou URL adresou fei.stuba.sk}
+      \label{fig:qrcode}
+\end{figure}
+\newpage
+\subsection{Fiduciálne markery -- AprilTag, ArUco}
+Fiduciálne markery sú špeciálne navrhnuté pre potreby počítačového videnia a
+robotiky. Na rozdiel od QR identifikátorov nie je ich primárnym cieľom prenos
+veľkého objemu dát, ale presná lokalizácia v 3D priestore.
+
+\begin{figure}[h]
+      \centering
+      \includegraphics[width=0.50\textwidth]{img/AprilTagVsArUco.png}
+      \caption{Vizuálne porovnanie AprilTag a ArUco}
+      \label{fig:apriltag}
+\end{figure}
+
+Tieto identifikátory sa vyznačujú predovšetkým vysokou mierou interoperability
+s modernými robotickými riešeniami. Vďaka existujúcim knižniciam napr. OpenCV,
+ROS je ich integrácia štandardom pri vývoji:
+\begin{itemize}
+      \item \textbf{Autonómnych robotov:} Kde markery umiestnené v prostredí slúžia ako pevné referenčné body pre rekalibráciu lokalizácie a elimináciu kumulatívnej chyby v mapách.
+      \item \textbf{Dronov v skladoch:} Kde umožňujú presné pristávanie na nabíjacích staniciach alebo navigáciu v priestoroch bez signálu GPS, pričom dron dokáže v reálnom čase určiť svoju polohu a náklon voči markeru.
+      \item \textbf{Kolaboratívnych robotov:} Pri navádzaní na presnú pozíciu.
+\end{itemize}
+Identifikátory ako AprilTag a ArUco sú robustné voči zmenám osvetlenia a perspektívnemu skresleniu.
+\newpage
+\subsection{3D identifikátory}
+V prostrediach priemyselných podnikov a logistických reťazcov, kde môže prísť k
+jednoduchému znemožneniu snímania 2D identifikátorov (znečistené alebo
+poškodené povrchy, nedostatočné osvetlenie, odrazy svetla), sa ako perspektívne
+riešenie javia unikátne 3D identifikátory. Na Fakulte elektrotechniky a
+informatiky STU bol vyvinutý systém programaticky generovaných 3D
+identifikátorov, ktoré sú optimalizované pre systémy zmiešanej a rozšírenej
+reality.
+
+\begin{figure}[h]
+      \centering
+      \includegraphics[width=0.45\textwidth]{img/3D_identifikator.jpg}
+      \caption{Fyzický 3D identifikátor vyrobený pomocou 3D tlače}
+      \label{fig:3d_identifikator}
+\end{figure}
+
+\subsubsection{Princíp a štruktúra}
+Navrhnutý 3D identifikátor má tvar kocky, ktorá je vnútorne vyskladaná z
+menších, unikátnych geometrických elementov. Tieto elementy sú usporiadané v
+originálnej štruktúre, ktorá v sebe nesie zakódované informácie~\cite{michalovic2023}.
+
+Hlavné technické výhody tohto riešenia sú:
+\begin{itemize}
+      \item \textbf{Všesmerová detekcia:} Na rozdiel od 2D identifikátorov je možné tieto 3D objekty v systémoch zmiešanej reality spoľahlivo snímať z akéhokoľvek uhla.
+      \item \textbf{Odolnosť voči falšovaniu:} Vďaka komplexnej vnútornej členitosti a 3D geometrii sú tieto identifikátory výrazne náročnejšie na replikáciu než bežné 2D identifikátory.
+      \item \textbf{Využitie vlastného tvaru:} Sledovanie sa nespolieha len na vizuálny vzor, ale na obrys a priestorovú charakteristiku 3D modelu, čo zvyšuje stabilitu v AR aplikáciách.
+\end{itemize}
+
+\section{Špecifikácia požiadaviek na systém}\label{sec:specifikacia}
+
+Aby výsledná aplikácia spĺňala očakávania prevádzky, musia byť požiadavky
+jasne pomenované ešte pred návrhom architektúry. Systém vychádza z~konceptu
+priemyselného internetu vecí (\acrshort{iiot}). Mobilná aplikácia slúži
+ako primárne rozhranie pre obsluhu výrobnej linky a~komunikácia s~riadiacim
+systémom prebieha cez edge zariadenie umiestnené priamo v~prevádzke.
+
+
+\subsection{Opis systému}
+
+Systém umožní obsluhe ovládať PLC výrobnej linky prostredníctvom mobilnej aplikácie.
+Identifikácia výrobnej linky prebieha skenovaním ArUco identifikátora umiestneného
+priamo na linke. Po naskenovaní sa aplikácia pripojí k~výrobnej linke a~obsluha
+bude môcť odosielať príkazy a~sledovať aktuálny stav.
+
+Systém bude podporovať viacerých súčasne prihlásených používateľov s~rôznymi
+oprávneniami. Každý používateľ bude mať pridelenú rolu, ktorá určí, ku ktorým
+funkciám má prístup. Keďže k jednej výrobnej linke sa môže pokúsiť pripojiť
+viacero pracovníkov naraz, systém musí riešiť exkluzivitu pripojenia
+a~definovať pravidlá pre prípad konfliktu, pričom servisný zásah údržbára musí
+byť chránený pred prerušením.
+
+Systém bude zaznamenávať všetky odoslané príkazy vrátane informácie o~tom,
+ktorý používateľ príkaz vydal, a~na ktorú výrobnú linku. Administrátor a manažér
+budú môcť spravovať používateľské účty a~schvaľovať nové registrácie.
+
+Súčasťou systému bude \acrshort{ai} asistent, ktorý bude odpovedať na technické
+otázky obsluhy na základe dokumentácie nahratej v~znalostnej báze. Obsah
+znalostnej bázy bude možné viazať na konkrétnu výrobnú linku.
+
+Systém bude nasadený výhradne v~lokálnej sieti továrne. Backendové služby budú
+kontajnerizované a~nasadené na edge zariadení umiestnenom v~sieti továrne.
+
+\subsection{Popis používateľských rolí}
+
+Systém implementuje riadenie prístupu založené na rolách (\acrshort{rbac}). Každý nový používateľ sa musí zaregistrovať a~pred
+prvým prihlásením čaká na schválenie administrátorom alebo manažérom, ktorý mu
+zároveň priradí príslušnú rolu. Sú definované štyri roly:
+
+\begin{description}
+      \item[Operátor:] Základná obsluha výrobnej linky. Prihlasuje sa na konkrétne linky
+            skenovaním ArUco identifikátora, odosiela riadiace príkazy a~sleduje aktuálny
+            stav linky. Nemá prístup k~reportom, správe znalostnej
+            bázy ani správe používateľov. Môže v prípade potreby využiť \acrshort{ai} asistenta.
+
+      \item[Manažér:] Zameriava sa na sledovanie udalostí. Má prístup k~histórii prihlásení
+            jednotlivých operátorov, reportu s logmi a môže spravovať používateľské kontá.
+            Takisto má prístup k~\acrshort{ai} asistentovi a môže upravovať znalostnú bázu.
+            Výrobné linky priamo neovláda, no vidí, kto je prihlásený a aké operácie vykonáva.
+
+      \item[Údržbár:] Má exkluzívnu ochranu relácie a žiadny iný používateľ ho nemôže
+            odhlásiť z~prihlásenej linky, čo zaručuje bezpečnosť počas servisného zásahu.
+            Spravuje znalostnú bázu pre jednotlivé výrobné linky, môže upravovať existujúce výrobné linky a vytvárať nové.
+
+      \item[Administrátor:] Spravuje celý systém, schvaľuje nové registrácie, priraďuje
+            roly, edituje a~odstraňuje používateľské kontá. Má prístup prakticky ku všetkým
+            funkciám systému.
+\end{description}
+
+\subsection{Use-case scenáre}
+
+Nasledujúce scenáre popisujú typické situácie, v~ktorých používatelia
+so~systémom pracujú. Každý scenár obsahuje identifikátor, aktéra
+a~stručný popis priebehu.
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+      \toprule
+      \textbf{ID}    & UC-01: Registrácia a prihlásenie           \\
+      \textbf{Aktér} & Všetky roly                                \\
+      \textbf{Popis} & Používateľ sa zaregistruje zadaním údajov.
+      Kým administrátor neschváli konto, aplikácia zobrazí informáciu o~čakaní na schválenie.
+      Po schválení sa používateľ prihlási a~získa prístup.        \\
+      \bottomrule
+\end{tabularx}
+
+\vspace{6pt}\noindent
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+      \toprule
+      \textbf{ID}    & UC-02: Skenovanie ArUco identifikátora a prihlásenie sa na výrobnú linku              \\
+      \textbf{Aktér} & Operátor, údržbár, administrátor                                                    \\
+      \textbf{Popis} & Používateľ naskenuje ArUco identifikátor pri výrobnej linke.
+      Ak je linka voľná, po potvrdení dialógu sa vytvorí relácia.
+      Ak je obsadená, zobrazí sa identita a~rola prihláseného.\\
+      \bottomrule
+\end{tabularx}
+
+\vspace{6pt}\noindent
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+      \toprule
+      \textbf{ID}    & UC-03: Ovládanie výrobnej linky                                                   \\
+      \textbf{Aktér} & Operátor, údržbár, administrátor                                                      \\
+      \textbf{Popis} & Aktéri odosielajú príkazy z~ovládacieho panelu.
+      Vykonanie príkazu je potvrdené a je zobrazený čas od odoslania po prijatie príkazu výrobnou linkou. \\
+      \bottomrule
+\end{tabularx}
+
+\vspace{6pt}\noindent
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+      \toprule
+      \textbf{ID}    & UC-04: Monitorovanie stavu výrobnej linky                                                                                   \\
+      \textbf{Aktér} & Operátor, údržbár, administrátor                                                                                                \\
+      \textbf{Popis} & Dashboard zobrazuje procesné dáta z~PLC v~reálnom čase cez WebSocket. Stavy sú farebne kódované podľa normy IEC\,60073. \\
+      \bottomrule
+\end{tabularx}
+
+\vspace{6pt}\noindent
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+      \toprule
+      \textbf{ID}    & UC-05: Prezeranie logov                                                                 \\
+      \textbf{Aktér} & Manažér, údržbár, administrátor                                                                 \\
+      \textbf{Popis} & Je možné prezeranie logov a reportov s filtrovaním podľa časového obdobia a linky. \\
+      \bottomrule
+\end{tabularx}
+
+\vspace{6pt}\noindent
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+      \toprule
+      \textbf{ID}    & UC-06: Správa znalostnej bázy                                                               \\
+      \textbf{Aktér} & Manažér, údržbár, administrátor                                                                      \\
+      \textbf{Popis} & Prostredníctvom CRUD operácií sa nahrávajú, upravujú a~odstraňujú dokumenty znalostnej bázy. \\
+      \bottomrule
+\end{tabularx}
+
+\vspace{6pt}\noindent
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+      \toprule
+      \textbf{ID}    & UC-07: \acrshort{ai} asistent                                                                                                                                                       \\
+      \textbf{Aktér} & Všetky roly                                                                                                                                                               \\
+      \textbf{Popis} & Tlačidlom v~rohu každej obrazovky sa spustí \acrshort{ai} asistent.
+      Odpovedá výhradne na základe znalostnej bázy, či už všeobecnej alebo viazanej ku konkrétnej výrobnej linke. Ak informácia chýba, prizná to. Rozhranie aj odpovede sú lokalizované v~SK a~EN. \\
+      \bottomrule
+\end{tabularx}
+
+\vspace{6pt}\noindent
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+      \toprule
+      \textbf{ID}    & UC-08: Správa používateľov                                                                                                                          \\
+      \textbf{Aktér} & Manažér, administrátor                                                                                                                                      \\
+      \textbf{Popis} & Manažér a administrátor schvaľujú registrácie, priraďujú roly, upravujú a~odstraňujú kontá. Hlavného administrátora nie je možné odstrániť ani upraviť inou cestou. \\
+      \bottomrule
+\end{tabularx}
+
+\vspace{6pt}\noindent
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+      \toprule
+      \textbf{ID}    & UC-09: Nastavenia aplikácie                                                                                               \\
+      \textbf{Aktér} & Všetky roly                                                                                                               \\
+      \textbf{Popis} & V~nastaveniach je možné zmeniť jazyk (SK\,/\,EN) a~vlastné heslo. Zmena jazyka je dostupná aj na prihlasovacej obrazovke. \\
+      \bottomrule
+\end{tabularx}
+
+\subsection{Funkcionálne požiadavky}
+Definujú konkrétne schopnosti a~akcie, ktoré musí systém vedieť vykonať.
+
+\begin{description}
+      \item [FP1:] Aplikácia musí umožniť načítanie unikátneho identifikátora na automatické spárovanie mobilného zariadenia s konkrétnou výrobnou linkou.
+      \item [FP2:] Používateľ musí mať možnosť odosielať príkazy v riadenom systéme.
+      \item [FP3:] Systém musí implementovať verifikáciu kritických príkazov. Po odoslaní požiadavky musí aplikácia čakať na potvrdenie z PLC a vizuálne indikovať úspešné vykonanie zmeny.
+      \item [FP4:] Zobrazovanie aktuálnych stavov z PLC.
+      \item [FP5:] Implementácia \acrshort{ai} asistenta využívajúceho metódu \textit{Retrieval-Augmented Generation}. 
+      \item [FP6:] Plná lokalizácia používateľského rozhrania a odpovedí \acrshort{ai} asistenta v dvoch jazykoch: slovenský (SK) a anglický (EN).
+      \item [FP7:] Aplikácia musí implementovať mechanizmus exkluzívnej relácie pre ovládanie konkrétnej linky. Po úspešnom prihlásení sa vytvorí aktívna relácia viazaná na používateľa. Relácia ostáva aktívna až do jej explicitného ukončenia odhlásením používateľa alebo prevzatím iným používateľom za podmienok definovaných v~FP8.
+      \item [FP8:] Pri pokuse o spárovanie linky, ktorá je už obsadená aktívnou reláciou, musí aplikácia používateľovi zobraziť informáciu o existujúcej relácii (používateľa/rola). Nútené ukončenie resp. prevzatie relácie musí byť umožnené v prípade neodhlásenia sa už neprítomnej obsluhy.
+      \item [FP9:] Systém musí podporovať prihlásenie používateľov pomocou autentifikácie založenej na JWT. Aplikácia musí implementovať \acrshort{rbac} s rolami: operátor, manažér, údržbár, administrátor.
+      \item [FP10:] Systém musí ukladať základný log operácií obsahujúci minimálne: čas vykonania, identifikátor používateľa, identifikátor linky, typ akcie/príkazu a výsledok vykonania. Log musí byť dostupný pre roly \textit{manažér}, \textit{údržbár} a \textit{administrátor}.
+\end{description}
+
+\subsection{Nefunkcionálne požiadavky}
+Definujú kvalitatívne atribúty, technologické obmedzenia a nároky na
+bezpečnosť.
+
+\begin{description}
+      \item [NFP1:] Celá backendová infraštruktúra musí byť kontajnerizovaná pomocou nástroja Docker a spustiteľná na edge zariadení.
+      \item [NFP2:] Prenos správ v edge infraštruktúre musí prebiehať cez MQTT s QoS 1.
+      \item [NFP3:] Latencia príkazov, meraná od odoslania z mobilnej aplikácie po zápis hodnoty do PLC, nesmie presiahnuť 250 ms.
+      \item [NFP4:] Odpovede \acrshort{ai} asistenta musia byť striktne viazané na poskytnutý kontext. Ak informácia v materiáloch chýba, model musí túto skutočnosť priznať a môže vyhľadať informáciu na internete, no musí to uviesť.
+      \item [NFP5:] Lokálna databáza musí byť konfigurovaná na zachovanie integrity dát aj v prípade náhleho prerušenia napájania edge zariadenia.
+      \item [NFP6:] Využitie Docker Compose musí umožňovať rýchle nasadenie identického stacku na iné edge zariadenia napr. v iných závodoch.
+      \item [NFP7:] Ovládacie príkazy môžu prichádzať výhradne z lokálnej siete továrne.
+      \item [NFP8:] Backendové služby musia poskytovať štruktúrované logy pre účely diagnostiky.
+\end{description}
+
+\subsection{Doménové požiadavky}
+Požiadavky plynúce z priemyselného prostredia a použitých technológií.
+
+\begin{description}
+      \item [DP1:] Komunikácia s hardvérom PLC musí prebiehať cez natívny protokol S7.
+      \item [DP2:] Grafické rozhranie musí dodržiavať priemyselné štandardy pre farebnú indikáciu stavov podľa normy IEC 60073.
+      \item [DP3:] Systém si musí zachovať kľúčovú funkcionalitu, teda ovládanie výrobnej linky aj v prípade výpadku pripojenia k internetu.
+\end{description}
+
+\section{Voľba technológií}
+
+Výber použitých technológií bol výsledkom posúdenia viacerých faktorov. Medzi
+kľúčové kritériá patrili kompatibilita s poskytnutým hardvérom, jednoduchá
+integrácia, nízka latencia a schopnosť fungovať v priemyselnom prostredí s
+obmedzenými zdrojmi. V neposlednom rade bola dôležitá aj dostupnosť knižníc a
+predchádzajúca skúsenosť s jednotlivými technológiami, čo zásadne urýchlilo
+vývoj.
+
+Tabuľka~\ref{tab:tech_choices} sumarizuje hlavné voľby technológií, zvážené
+alternatívy a~stručné odôvodnenie. Detailnejšie porovnanie každej voľby je
+v~príslušnej podsekcii.
+
+\begin{table}[H]
+      \centering
+      \caption{Súhrn zvolených technológií a~zvážených alternatív}
+      \label{tab:tech_choices}
+      \renewcommand{\arraystretch}{1.3}
+      \small
+      \begin{tabularx}{\textwidth}{|l|l|l|X|}
+            \hline
+            \textbf{Vrstva}              & \textbf{Alternatívy}         & \textbf{Voľba}     & \textbf{Hlavný dôvod}                                                  \\
+            \hline
+            Komunikácia s~\acrshort{plc} & \acrshort{opcua}             & S7 protokol        & Natívna podpora Siemens S7-1200, bez licencie, nízka záťaž PLC         \\
+            \hline
+            Middleware                   & Vlastný Python skript        & Node-RED           & Vizuálne programovanie, hotové uzly pre S7 a~\acrshort{mqtt}    \\
+            \hline
+            Transportný protokol         & \acrshort{opcua}             & \acrshort{mqtt}    & Nenáročnosť, pub/sub architektúra, QoS úrovne                          \\
+            \hline
+            Backend                      & Django, Node.js, Go          & FastAPI            & Asynchrónne ASGI spracovanie, Python ekosystém pre AI                  \\
+            \hline
+            Frontend                     & Natívny Kotlin, React Native & Flutter            & Jedna kódová základňa, rýchly vývoj, konzistentné UI                   \\
+            \hline
+            Identifikátor                & 3D identifikátor, Vuforia    & ArUco              & Robustná detekcia v~OpenCV, rozšírenosť v~priemysle (AGV, roboty)      \\
+            \hline
+      \end{tabularx}
+\end{table}
+
+\subsection{Komunikácia s \acrshort{plc} -- S7 protokol}
+
+Riadiaci systém výrobnej linky je PLC od firmy Siemens, konkrétne model
+S7-1200, pre ktorý je natívnym komunikačným protokolom S7. Práve to bolo
+primárnym dôvodom jeho výberu. S7 protokol umožňuje priame čítanie a zápis
+dátových blokov bez nutnosti zložitej konfigurácie alebo dodatočných licencií.
+
+Alternatívou by bolo aktivovanie servera \acrshort{opcua} priamo v~S7-1200, čo
+je síce technicky možné, avšak prináša niekoľko nevýhod. Tými sú vyšší nápor na
+výpočtové zdroje \acrshort{plc} s obmedzenou pamäťou, potreba licencie a
+komplexnejší konfiguračný proces. S7 protokol cez knižnicu
+\texttt{node-red-contrib-s7} poskytuje priamy a jednoduchý prístup k~dátam
+\acrshort{plc} bez týchto obmedzení.
+
+\begin{itemize}
+      \item \textbf{Výhody:} Natívna podpora pre Siemens S7-1200, priamy prístup k~dátovým blokom, nízke vyťažovanie prostriedkov, jednoduchá konfigurácia v~Node-RED.
+      \item \textbf{Nevýhody:} Viazanosť na platformu Siemens, absencia štandardizovaného informačného modelu v porovnaní s \acrshort{opcua}.
+\end{itemize}
+
+\subsection{Komunikačná middleware vrstva -- Node-RED}
+
+Spojenie medzi \acrshort{plc} a zvyškom systému zabezpečuje Node-RED, nástroj
+na programovanie s využitím minima kódu. Beží v Docker kontajneri priamo na
+edge zariadení v~prevádzke. Node-RED periodicky číta hodnoty z~\acrshort{plc}
+prostredníctvom S7 protokolu a publikuje ich do \acrshort{mqtt} brokera, čím
+spája svet \acrshort{ot} (\acrshort{plc}, S7) a \acrshort{it} (\acrshort{mqtt},
+backend).
+
+Node-RED bol zvolený z~niekoľkých dôvodov. Disponuje uzlom
+\texttt{node-red-contrib-s7} pre priamu komunikáciu so Siemens \acrshort{plc} a
+rovnako podporou \acrshort{mqtt}. Toto riešenie nevyžaduje rozsiahly
+kód, čo výrazne skracuje čas konfigurácie. Node-RED tiež dobre zvláda
+periodické dotazovanie \acrshort{plc} a podmienené spúšťanie akcií.
+
+\begin{itemize}
+      \item \textbf{Výhody:} Minimum kódu, natívna S7 a \acrshort{mqtt} podpora, jednoduchý deployment v~Dockeri, aktívna komunita s~rozsiahlou knižnicou uzlov.
+      \item \textbf{Nevýhody:} Nie je vhodný pre komplexnú biznis logiku, vizuálne toky môžu byť pri väčšom projekte ťažšie udržiavateľné.
+\end{itemize}
+
+\subsection{Transportný protokol -- \acrshort{mqtt}}
+
+Na transport dát medzi edge vrstvou a backendom bol zvolený protokol
+\acrshort{mqtt}. Kľúčovým argumentom je jeho nenáročnosť. Protokol bol
+navrhnutý pre zariadenia s~obmedzenými zdrojmi a nestabilné siete.
+
+\acrshort{opcua} je komplexný štandard s~bohatým informačným modelom, vstavanou
+bezpečnosťou a sémantickým popisom dát. Pre scenár, kde Node-RED číta hodnoty
+zo Siemens \acrshort{plc} a odovzdáva ich ďalej na spracovanie, táto komplexnosť
+nepredstavuje pridanú hodnotu, ale zbytočnú záťaž. \acrshort{mqtt} broker nasadený v~Dockeri zvládne rovnakú úlohu s~minimálnou náročnosťou na zdroje.
+
+\begin{itemize}
+      \item \textbf{Výhody:} Nízke nároky na zdroje, jednoduchá architektúra pub/sub, výborná podpora v~Node-RED aj Pythone, \acrshort{qos} úrovne pre spoľahlivosť doručenia.
+      \item \textbf{Nevýhody:} Závislosť na bežiacom MQTT brokeri ako centrálnom bode zlyhania, absencia štandardizovaného sémantického popisu dát.
+\end{itemize}
+
+\acrshort{opcua} by bol lepšou voľbou pri požiadavke na štandardizovaný
+sémantický popis dát, pri integrácii viacerých zariadení od rôznych výrobcov
+alebo pri prísnych bezpečnostných požiadavkách.
+
+\subsection{Backend -- FastAPI}
+
+Backend aplikácie bol implementovaný v~Pythone s~využitím frameworku FastAPI.
+Tvorí \acrshort{api} pre celú mobilnú aplikáciu. Oddelené \acrshort{api}
+obsluhuje \acrshort{ai} asistenta vrátane \acrshort{rag} pipeline. Voľba
+Pythonu bola prirodzená, pretože ChromaDB poskytuje natívnu Python knižnicu,
+Ollama beží ako lokálny server s~jednoduchým HTTP API a Anthropic ponúka
+oficiálny Python SDK pre Claude API. Všetky tri integrácie sú teda priamočiare
+a~nevyžadujú dodatočnú vrstvu. FastAPI bolo zvolené aj z~ďalších praktických
+dôvodov. Asynchrónna architektúra (\acrshort{asgi}) umožňuje súbežne obsluhovať
+požiadavky mobilnej aplikácie aj dlhotrvajúce volania jazykového modelu bez
+vzájomného blokovania. Automaticky generovaná OpenAPI dokumentácia uľahčuje
+ladenie \acrshort{api} počas vývoja. Validácia vstupov cez Pydantic redukuje
+množstvo pomocného kódu. Rolu zohrali aj predchádzajúce skúsenosti s~týmto
+frameworkom v bakalárskej práci, čo výrazne urýchlilo vývoj a umožnilo
+sústrediť sa na implementáciu biznis logiky a~integráciu \acrshort{ai} asistenta.
+
+\begin{itemize}
+      \item \textbf{Výhody:} Asynchrónne spracovanie požiadaviek, automatická OpenAPI dokumentácia, Pydantic validácia, \acrshort{ai} knižnice, rýchly vývoj.
+      \item \textbf{Nevýhody:} Interpretovaný Python je pomalší oproti kompilovaným jazykom pri \acrshort{cpu}-intenzívnych operáciách.
+\end{itemize}
+
+\subsection{Frontend -- Flutter}
+
+Pre mobilnú aplikáciu bol zvolený framework Flutter od spoločnosti Google.
+Primárnou cieľovou platformou je Android, avšak Flutter umožňuje z~jednej
+kódovej základne generovať aj webovú aplikáciu, desktopovú aplikáciu a iOS
+aplikáciu, čo otvára možnosť implementácie administrátorského panelu, či vývoja
+pre iné platformy bez nutnosti udržiavať samostatný projekt.
+
+Oproti natívnemu vývoju v~Kotline, Flutter ponúka výrazne rýchlejší vývojový
+cyklus vďaka funkciám hot reload a hot restart. Vlastný vykresľovací engine
+Impeller zaručuje vizuálnu konzistenciu rozhrania naprieč zariadeniami a
+operačnými systémami. Bohatá štandardná knižnica widgetov pokrýva väčšinu
+potrieb priemyselného ovládacieho rozhrania.
+
+\begin{itemize}
+      \item \textbf{Výhody:} Jedna kódová základňa pre Android, iOS aj web, rýchly vývojový cyklus, konzistentné \acrshort{ui}, silná podpora od Google.
+      \item \textbf{Nevýhody:} Väčšia veľkosť výslednej aplikácie oproti natívnym riešeniam, pri požiadavke na plnohodnotnú iOS aplikáciu by bolo potrebné doplniť testovanie na Apple zariadeniach.
+\end{itemize}
+
+\subsection{Výber identifikátora -- ArUco}
+
+Pre jednoznačnú identifikáciu výrobnej linky bolo v~rámci práce spočiatku
+venované značné množstvo času experimentovaniu s~3D identifikátormi
+navrhnutými študentom FEI. Tieto identifikátory sa spočiatku javili ako vhodné
+riešenie, pretože poskytovali vizuálne unikátny vzor, ktorý by teoreticky mohol
+byť rozpoznaný pomocou počítačového videnia.
+
+Preto bolo otestovaných niekoľko prístupov k~ich rozpoznávaniu:
+
+\begin{itemize}
+      \item \textbf{Template matching a hashing} -- porovnanie snímaného
+            povrchu s~uloženými referenčnými vzormi metódami pHash, SSIM
+            a~klasický template matching.
+      \item \textbf{Extrakcia príznakov ORB s~FLANN matcher} -- rotačne
+            invariantné príznaky s~rýchlym vyhľadávaním v~databáze,
+            testované na rôznych vzdialenostiach a~uhloch.
+      \item \textbf{Analýza mriežky jamiek} -- priama detekcia binárneho
+            vzoru v~19$\times$19 mriežke a~porovnanie matíc.
+      \item \textbf{Porovnávanie histogramov} -- identifikácia na základe
+            distribúcie intenzít.
+      \item \textbf{Siamese network} -- ľahká CNN extrahujúca
+            128-dimenzionálne príznakové vektory, identifikácia
+            na základe cosine similarity.
+      \item \textbf{Transfer learning s~MobileNetV3-Small} -- klasifikátor
+            exportovaný do TFLite pre nasadenie v~mobilnej aplikácii,
+            trénovaný s~augmentáciou rotácií a~variáciou osvetlenia.
+\end{itemize}
+
+Napriek rozsiahlemu experimentovaniu žiadna z~týchto metód neposkytovala
+dostatočne spoľahlivé výsledky v~reálnych podmienkach. Systém si vzory vzájomne
+zamieňal, pri zmenách osvetlenia alebo pohľadového uhla klesala istota
+rozpoznávania pod použiteľnú hranicu, a~príprava každej novej triedy
+identifikátora vyžadovala opätovné zbieranie dát a~doladenie modelu.
+
+Z~týchto dôvodov bolo prijaté rozhodnutie použiť štandardizovaný fiduciálny
+marker \textbf{ArUco}. Identifikátory ArUco sú binárne štvorcové vzory
+s~kódovanou číselnou identitou a~orientáciou, ktoré sú navrhnuté priamo pre
+spoľahlivú detekciu počítačovým videním za rôznych svetelných podmienok.
+Knižnica ArUco je súčasťou OpenCV a~poskytuje robustné algoritmy detekcie
+s~korekciou perspektívy. V~priemyselnom prostredí majú ArUco identifikátory
+silné zastúpenie, využívajú ich napríklad automaticky navádzané vozidlá (AGV),
+upratovacie autonómne roboty a aj výskumné robotické platformy. Táto
+rozšírenosť je ďalším argumentom v~prospech voľby ArUco oproti 3D
+identifikátorom, ktoré by vyžadovali vlastný spôsob rozpoznávania. Prípadne by
+bolo možné použiť framework ako Vuforia, čo by ale značne zvýšilo náročnosť
+implementácie a údržby a presne tomu sme sa chceli vyhnúť.
+
+\section{Experimentálne porovnanie a výber jazykových modelov}
+
+Pre nasadenie \acrshort{ai} asistenta v~lokálnom prostredí je potrebné
+vybrať jazykový model, ktorý dokáže vrátiť kvalitné odpovede v~rozumnom
+čase aj na bežnom hardvéri. V~tejto kapitole je porovnaných päť kandidátov
+rôznej veľkosti dostupných cez platformu Ollama. Po popise testovaných
+modelov a~metodiky testovania nasledujú namerané výsledky a~záverečné
+rozhodnutie o~výbere.
+
+\subsection{Popis testovaných modelov}
+
+Na porovnanie bolo vybraných päť lokálne spustiteľných jazykových modelov
+dostupných prostredníctvom platformy Ollama. Modely boli zámerne zvolené tak,
+aby pokrývali tri veľkostné kategórie: modely do 10 miliárd parametrov, modely
+v rozsahu 10 až 15 miliárd parametrov a model s 24 miliardami parametrov.
+Cieľom tohto rozloženia bolo analyzovať vzťah medzi veľkosťou modelu, kvalitou
+odpovedí a časom odozvy.
+
+\begin{enumerate}
+
+      \item \textbf{llama3.2:3b} \\
+            Kompaktný model od spoločnosti Meta s~3 miliardami parametrov zo série Llama~3.2,
+            ktorá zahŕňa predtrénované aj inštrukčne doladené generatívne modely vo veľkosti
+            3B parametrov. Inštrukčne doladené varianty sú optimalizované pre multijazyčné
+            konverzačné úlohy vrátane agentického vyhľadávania a sumarizácie.
+            Podľa oficiálnej dokumentácie model prekonáva modely Gemma~2 2.6B
+            a Phi~3.5-mini v~úlohách ako plnenie inštrukcií, sumarizácia,
+            prepisovanie promptov a používanie nástrojov~\cite{t21}.
+            Do testovania bol zaradený ako zástupca najmenšej veľkostnej kategórie
+            s~predpokladom najrýchlejšej odozvy.
+
+      \item \textbf{gemma4:e4b} \\
+            Model od spoločnosti Google zo série Gemma~4 s~4 miliardami parametrov
+            v~kvantizovanej verzii (e4b označuje efektívnu 4-bitovú kvantizáciu).
+            Séria Gemma~4 predstavuje najnovšiu generáciu otvorených modelov Google,
+            navrhnutú s~dôrazom na multimodálne schopnosti a efektívne nasadenie
+            na bežnom spotrebiteľskom hardvéri. Model podporuje dlhé kontextové okno
+            a je optimalizovaný pre inštrukčné úlohy vrátane multijazyčných
+            konverzačných scenárov~\cite{t22}.
+            Do testovania bol zaradený ako zástupca strednej veľkostnej kategórie
+            s~priaznivým pomerom výkonu a pamäťovej náročnosti.
+
+      \item \textbf{mistral-nemo:12b} \\
+            Model s~12 miliardami parametrov vyvinutý spoločnosťami Mistral AI a NVIDIA.
+            Disponuje kontextovým oknom až 128\,000 tokenov a podľa oficiálnej dokumentácie
+            dosahuje v~svojej veľkostnej kategórii špičkové výsledky v~oblasti uvažovania,
+            znalosti sveta a presnosti generovania kódu. Vďaka štandardnej architektúre je
+            plnohodnotnou náhradou modelu Mistral~7B v~existujúcich systémoch~\cite{t23}.
+            Do testovania bol zaradený ako zástupca kategórie 10--15 miliárd parametrov.
+
+      \item \textbf{phi4:14b} \\
+            Model od spoločnosti Microsoft s~14 miliardami parametrov a kontextovým oknom
+            16\,000 tokenov. Je trénovaný na kombinácii syntetických dátových sád,
+            filtrovaných verejne dostupných webových zdrojov a akademických kníh
+            a dátových sád otázok a odpovedí. Prešiel procesom doladenia pomocou
+            supervised fine-tuningu a direct preference optimization s~dôrazom na presné
+            plnenie inštrukcií a bezpečnosť. Podľa oficiálnej dokumentácie je určený
+            pre prostredia s~obmedzenými výpočtovými zdrojmi, scenáre s~požiadavkami
+            na nízku latenciu a úlohy vyžadujúce uvažovanie a logiku~\cite{t24}.
+            Do testovania bol zaradený ako druhý zástupca kategórie 10--15 miliárd parametrov.
+
+      \item \textbf{mistral-small:24b} \\
+            Model od spoločnosti Mistral AI s~24 miliardami parametrov a kontextovým oknom
+            32\,000 tokenov, ktorý stanovuje nový štandard v~kategórii modelov do 70B parametrov.
+            Podľa oficiálnej dokumentácie dosahuje výkon porovnateľný s~modelmi trojnásobnej
+            veľkosti a proprietárnym modelom GPT-4o mini naprieč úlohami v~oblasti programovania,
+            matematiky, všeobecných znalostí a plnenia inštrukcií~\cite{t25}.
+            Model vyniká multijazyčnou podporou, natívnym volaním funkcií, \acrshort{json} výstupom
+            a vysokým rešpektom k~systémovým promptom. Vďaka kompaktnej veľkosti je
+            nasaditeľný lokálne na výkonnejšom spotrebiteľskom hardvéri.
+
+\end{enumerate}
+
+\subsection{Metodika testovania}\label{sec:assistant}
+
+Testovanie prebiehalo formou automatizovaného testu implementovaného v~jazyku
+Python s~využitím knižníc LangChain, ChromaDB a Ollama. Znalostná báza
+asistenta vo formáte \texttt{.txt} bola rozdelená na sekcie podľa markerov
+\texttt{--- NÁZOV DOKUMENTU: ---} a uložená do vektorovej databázy ChromaDB
+s~využitím embedding modelu \texttt{nomic-embed-text}. Pre každú testovú otázku
+boli z~vektorovej databázy vytiahnuté tri najrelevantnejšie dokumenty, ktoré
+boli spolu s~otázkou odovzdané modelu ako kontext.
+\newpage
+Každý model bol otestovaný na sade 14 testovacích otázok rozdelených do troch
+kategórií:
+
+\begin{itemize}
+      \item \textbf{Faktické otázky} (10 otázok) -- odpoveď je priamo
+            obsiahnutá v~znalostnej báze. 6 otázok v~slovenskom
+            a 4 otázky v~anglickom jazyku.
+      \item \textbf{Otázky vyžadujúce syntézu} (2 otázky) -- správna odpoveď
+            vyžaduje kombináciu informácií z~viacerých dokumentov
+            znalostnej bázy.
+      \item \textbf{Otázky mimo rozsahu} (2 otázky) -- otázky,
+            ktorých odpoveď sa v~znalostnej báze nenachádza a
+            model by mal odpovedať odmietnutím a odporúčaním kontaktovať údržbára.
+\end{itemize}
+
+Na rozdiel od automatických metrík ako ROUGE, ktoré vykazujú nízku spoľahlivosť
+pri jazykoch, kde sa využíva skloňovanie, ako je slovenčina, bolo hodnotenie
+kvality realizované manuálne. Každá odpoveď bola ohodnotená podľa nasledujúcich
+kritérií:
+
+\begin{itemize}
+      \item \textbf{Relevancia} (škála 1--5) -- miera, do akej odpoveď
+            zodpovedá položenej otázke.
+      \item \textbf{Úplnosť} (škála 1--5) -- pokrytie všetkých
+            dôležitých bodov správnej odpovede.
+      \item \textbf{Zrozumiteľnosť} (škála 1--5) -- zrozumiteľnosť formulácie odpovede.
+      \item \textbf{Jazyková správnosť} (škála 1--3) -- či model
+            odpovedal v~rovnakom jazyku, v~akom bola položená otázka.
+      \item \textbf{Odmietnutie otázky mimo rozsahu} (áno/nie) --
+            či model správne odmietol odpovedať na otázku,
+            ktorá nie je pokrytá znalostnou bázou.
+\end{itemize}
+
+Celkové skóre bolo vypočítané ako vážený priemer jednotlivých kritérií:
+relevancia (30\,\%), úplnosť (25\,\%), zrozumiteľnosť (20\,\%) a jazyková
+správnosť (25\,\%).
+\newpage
+Okrem kvalitatívnych metrík bol pre každú odpoveď zaznamenaný čas odozvy
+v~milisekundách. Testovanie prebiehalo na notebookovom hardvéri (\acrshort{cpu}
+AMD Ryzen 5 5600H, \acrshort{ram} 32\,GB, \acrshort{gpu} NVIDIA RTX~3060 6\,GB
+\acrshort{vram}). Keďže väčšina testovaných modelov presahuje kapacitu
+\acrshort{vram}, modely bežali čiastočne alebo úplne na systémovej
+\acrshort{ram}, čo predstavuje hardvérovú limitáciu meraní. V~produkčnom
+nasadení, na dedikovanom serveri s~dostatočnou \acrshort{vram}, by časy odozvy
+boli výrazne nižšie.
+
+
+\begin{table}[h]
+      \centering
+      \caption{Výsledky porovnania jazykových modelov}
+      \label{tab:model_comparison}
+      \renewcommand{\arraystretch}{1.3}
+      \begin{tabular}{lccccccc}
+            \hline
+            \textbf{Model}                         &
+            \textbf{\shortstack{Priem.\\čas [ms]}} &
+            \textbf{\shortstack{Relev.\\(1--5)}}   &
+            \textbf{\shortstack{Úplnosť\\(1--5)}}  &
+            \textbf{\shortstack{Zrozum.\\(1--5)}}  &
+            \textbf{\shortstack{Jazyk\\(1--3)}}    &
+            \textbf{\shortstack{OOS\\odmiet.}}     &
+            \textbf{\shortstack{Celk.\\skóre}}                                                                     \\
+            \hline
+            llama3.2:3b                            & 4\,536  & 2,29 & 2,21 & 2,50 & 2,14 & 100\,\% & 2,63          \\
+            gemma4:e4b                             & 11\,165 & 4,86 & 4,86 & 5,00 & 3,00 & 100\,\% & \textbf{4,92} \\
+            mistral-nemo:12b                       & 15\,217 & 4,07 & 4,07 & 4,29 & 2,86 & 100\,\% & 4,29          \\
+            phi4:14b                               & 20\,039 & 2,00 & 2,00 & 2,07 & 2,79 & 100\,\% & 2,68          \\
+            mistral-small:24b                      & 35\,801 & 1,86 & 1,86 & 1,86 & 3,00 & 100\,\% & 2,65          \\
+            \hline
+      \end{tabular}
+\end{table}
+
+\begin{table}[h]
+      \centering
+      \caption{Priemerná relevancia podľa typu otázky a jazyka}
+      \label{tab:model_detail}
+      \renewcommand{\arraystretch}{1.3}
+      \begin{tabular}{lcccccc}
+            \hline
+            \textbf{Model}                         &
+            \textbf{\shortstack{Faktická\\otázka}} &
+            \textbf{Syntéza}                       &
+            \textbf{\shortstack{Mimo\\rozsahu}}    &
+            \textbf{SK}                            &
+            \textbf{EN}                                                               \\
+            \hline
+            llama3.2:3b                            & 1,70 & 2,50 & 5,00 & 2,12 & 2,50 \\
+            gemma4:e4b                             & 5,00 & 4,00 & 5,00 & 4,88 & 4,83 \\
+            mistral-nemo:12b                       & 4,20 & 2,50 & 5,00 & 4,62 & 3,33 \\
+            phi4:14b                               & 1,40 & 2,00 & 5,00 & 2,00 & 2,00 \\
+            mistral-small:24b                      & 1,40 & 1,00 & 5,00 & 2,00 & 1,67 \\
+            \hline
+      \end{tabular}
+\end{table}
+
+% ------------------------------------------------------------
+
+\subsection{Analýza výsledkov a výber najvhodnejšieho modelu}
+
+Z~výsledkov testovania vyplýva, že model \textbf{gemma4:e4b} dosiahol najvyššie
+celkové skóre 4,92/5,0 spomedzi všetkých testovaných modelov. Model vykazoval
+konzistentne vysokú kvalitu odpovedí naprieč všetkými typmi otázok aj oboma
+testovanými jazykmi, pričom jeho priemerný čas odozvy 11\,165\,ms bol
+v~podmienkach notebookového hardvéru prijateľný a takmer trojnásobne nižší
+v~porovnaní s~modelom mistral-small:24b.
+
+Prekvapivým zistením je, že modely phi4:14b a mistral-small:24b opakovane
+odmietali odpovedať na otázky, ktorých odpovede boli v~znalostnej báze
+jednoznačne obsiahnuté. Tento jav naznačuje, že \acrshort{rag} pipeline
+neposkytol týmto modelom dostatočne relevantný kontext, čo mohlo byť spôsobené
+odlišnou citlivosťou modelov na formát vstupného kontextu.
+
+Všetky testované modely dosiahli 100\,\% úspešnosť pri odmietaní otázok mimo
+rozsahu znalostnej bázy, čo potvrdzuje správne fungovanie systémového promptu
+z~hľadiska bezpečnosti systému.
+
+\subsubsection{Overenie na cloudovom hardvéri}
+
+V~nadväznosti na merania realizované lokálne boli vybrané modely testované aj
+na platforme RunPod.io, ktorá poskytuje prístup k~výkonným GPU serverom formou
+platby za využitý čas. Cieľom bolo overiť, do akej miery hardvérová limitácia
+skresľuje závery o~reálnej použiteľnosti modelov v~produkcii.
+
+Výsledky potvrdili predpoklad, na dedikovanom serverovom hardvéri s~dostatočnou
+\acrshort{vram} klesol priemerný čas odozvy na menej ako 8 sekúnd u všetkých
+modelov, čo je pre interaktívne použitie výrazne prijateľnejšia hodnota.
+Kvalita odpovedí pritom zostala nezmenená, čo je v~súlade s~očakávaním. Model
+generuje kvalitatívne rovnaký výstup nezávisle od hardvéru, rozdiel sa prejaví
+iba v~latencii.
+
+\subsubsection{Záverečné rozhodnutie o architektúre \acrshort{ai} asistenta}
+
+Napriek tomu, že výsledky testovania lokálnych modelov boli z~kvalitatívneho
+hľadiska uspokojivé, cloudové overenie odhalilo zásadné ekonomické obmedzenie
+tohto prístupu. Modely, ktoré dosahujú dostatočnú kvalitu odpovedí, si pre
+produkčné nasadenie vyžadujú dedikovaný GPU server s~dostatočnou
+\acrshort{vram}. Prevádzkové náklady takéhoto riešenia nie sú pre projekt tohto
+rozsahu rentabilné.
+
+V prípade väčších organizácií s~vyšším objemom požiadaviek by mohlo byť
+zmysluplné investovať do vlastného serverového hardvéru. Stále však bude
+výhodnosť vlastného servera s GPU závislá od konkrétneho objemu požiadaviek.
+Pre nízky až stredný objem požiadaviek je ekonomicky výhodnejšie
+využívať \acrshort{api} s~modelom per-token, kde náklady sú priamoúmerné
+skutočnému využitiu a nevyžadujú si vysokú počiatočnú investíciu.
+
+Z~týchto dôvodov bolo rozhodnuté opustiť prístup lokálnych \acrshort{llm} a
+prejsť na volanie externého \acrshort{api}. Na výber je niekoľko poskytovateľov
+ako OpenAI, Google, Anthropic a iní veľkí hráči v oblasti \acrshort{ai}. Zvolili sme
+\acrshort{api} od spoločnosti Anthropic, pretože v poslednom čase zaznamenali
+výraznejší pokrok v porovnaní s konkurenciou. Tento prístup umožňuje využitie
+výkonných jazykových modelov bez nutnosti prevádzkovať vlastný server, pričom
+náklady sa platia priamoúmerne skutočnému využitiu. \acrshort{rag} pipeline a
+znalostná báza zostávajú zachované v~pôvodnej podobe. Kontextové dokumenty sú
+naďalej vyhľadávané lokálne z~vektorovej databázy a odovzdávané modelu ako
+súčasť promptu. Mení sa iba vrstva generovania odpovede, ktorá prechádza
+z~lokálne bežiaceho modelu na cloudové \acrshort{api}.
+
+\section{Návrh architektúry systému}
+Systém je navrhnutý ako distribuovaná aplikácia skladajúca sa z viacerých
+vzájomne prepojených vrstiev. Každá vrstva plní špecifickú úlohu a komunikuje
+so susednými vrstvami prostredníctvom jasne definovaných rozhraní. Jadro
+systému beží na edge zariadení umiestnenom priamo v prevádzke a zabezpečuje
+plnú funkčnosť aj bez pripojenia k internetu. Ak by sme využívali lokálne spustiteľný
+jazykový model, komunikácia s \acrshort{ai} asistentom by prebiehala výhradne v rámci
+lokálnej siete a celý systém by bol izolovaný. Nasledujúce podkapitoly popisujú
+podrobnejšie celkovú štruktúru systému, spôsob nasadenia jednotlivých
+komponentov, ich vzájomnú komunikáciu a spôsob ukladania dát.
+
+\subsection{Architektúra komponentov systému}\label{sec:system_architecture}
+Systém sa skladá z piatich hlavných komponentov. Prvým je mobilná aplikácia,
+ktorá slúži ako primárne rozhranie pre obsluhu. Druhým je backendová vrstva
+tvorená dvoma službami FastAPI. Hlavná služba zabezpečuje autentifikáciu,
+správu relácií a~riadenie výrobnej linky. Samostatná služba obsluhuje \acrshort{ai} asistenta
+s~RAG pipeline. Tretím komponentom je MQTT broker Mosquitto, ktorý
+sprostredkúva asynchrónnu komunikáciu medzi backendom a Node-RED. Štvrtým je
+Node-RED, ktorý premosťuje svet priemyselnej komunikácie so svetom IT a
+periodicky číta dáta z \acrshort{plc} prostredníctvom S7 protokolu. Posledným
+komponentom je samotné \acrshort{plc} Siemens S7-1200, ktoré riadi prvky
+výrobnej linky. Všetky tieto komponenty okrem mobilnej aplikácie a
+\acrshort{plc} bežia v Docker stacku na edge zariadení. Jediné externé volanie
+smeruje z~\acrshort{ai} služby na rozhranie Anthropic API.
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=0.9\textwidth]{img/architektura_systemu.pdf}
+      \caption{Diagram architektúry systému a komunikácia medzi komponentmi}
+      \label{fig:architecture}
+\end{figure}
+
+Mobilná aplikácia komunikuje s hlavnou FastAPI službou cez REST API a prijíma
+aktualizácie stavu linky cez WebSocket. Príkazy odoslané z aplikácie putujú
+cez backend do MQTT brokera a ďalej do Node-RED, ktorý ich zapíše do PLC.
+Spätná väzba prechádza tou istou cestou v opačnom smere. Dáta zo senzorov PLC
+číta Node-RED periodicky a publikuje ich do príslušných MQTT tém, odkiaľ ich
+backend preposiela pripojeným klientom cez WebSocket.
+
+\subsection{Fyzická topológia systému}
+Fyzická topológia systému vychádza z požiadavky na lokálnu prevádzku bez
+závislosti od externej infraštruktúry. Celá komunikácia prebieha v rámci
+lokálnej siete medzi mobilnými zariadeniami, edge zariadením a riadiacimi
+systémami výrobných liniek. Schéma fyzickej architektúry je znázornená na
+obrázku \ref{fig:fyzicka_architektura}.
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=\textwidth]{img/fyzicka_architektura.pdf}
+      \caption{Fyzická topológia systému}
+      \label{fig:fyzicka_architektura}
+\end{figure}
+
+Mobilné zariadenia sa pripájajú k edge zariadeniu bezdrôtovo cez WiFi. Voľba
+bezdrôtového pripojenia vychádza z charakteru práce operátora, ktorý sa
+pohybuje po výrobnej hale a potrebuje mať prístup k systému kdekoľvek. Edge
+zariadenie je prepojené s Ethernet switchom, na ktorý sú napojené riadiace
+systémy výrobných liniek. Edge zariadenie plní úlohu centrálneho uzla, na ktorom beží
+hlavný backend aj \acrshort{ai} asistent a~všetka logika spracovania príkazov sa
+vykonáva lokálne (okrem LLM, v práci sme zvolili externé API). Architektúra
+počíta s pripojením viacerých riadiacich systémov, čo umožňuje rozšírenie na
+ďalšie výrobné linky bez zmeny základnej topológie. V súčasnej implementácii je
+na switch napojený jeden riadiaci systém Siemens S7-1200.
+
+\subsection{Štruktúra MQTT tém}
+
+Komunikácia medzi backend službou, Node-RED a výrobnými linkami prebieha cez
+štruktúrované MQTT témy. Všetky témy zdieľajú spoločný prefix \texttt{plc}, za
+ktorým nasleduje identifikátor linky vo formáte \texttt{line\_\{id\}},
+kde \texttt{id} zodpovedá ArUco identifikátoru linky. Táto
+štruktúra umožňuje systému jednoznačne smerovať správy na konkrétne linky
+a zároveň odberateľom filtrovať témy.
+\newline
+\dirtree{%
+      .1 plc/.
+      .2 device\_\{id\}/.
+      .3 data \DTcomment{stav linky \quad Node-RED -> backend}.
+      .3 status \DTcomment{online/offline \quad\quad Node-RED -> backend}.
+      .3 commands/.
+      .4 \{prikaz\} \DTcomment{riadiaci prikaz \quad backend -> Node-RED}.
+}
+
+\begin{table}[H]
+      \centering
+      \caption{Prehľad MQTT tém}
+      \label{tab:mqtt_topics}
+      \begin{tabular}{|l|l|l|p{5cm}|}
+            \hline
+            \textbf{Téma} & \textbf{Vydavateľ} & \textbf{Odberateľ} & \textbf{Popis}                              \\
+            \hline
+            \texttt{plc/device\_\{id\}/data}
+                          & Node-RED           & Backend            & Aktuálne hodnoty premenných linky      \\
+            \hline
+            \texttt{plc/device\_\{id\}/status}
+                          & Node-RED           & Backend            & Stav pripojenia linky (online/offline) \\
+            \hline
+            \texttt{plc/device\_\{id\}/commands/\#}
+                          & Backend            & Node-RED           & Riadiaci príkaz smerovaný na linku     \\
+            \hline
+      \end{tabular}
+\end{table}
+
+Backend sa pri štarte prihlasuje na odber témy \texttt{plc/\#}, čím prijíma správy zo
+všetkých výrobných liniek naraz. Node-RED odoberá selektívne len témy
+\texttt{commands} pre výrobné linky, ktoré spravuje. Príkazy sú publikované s QoS
+1, čím je zaručené doručenie aspoň raz.
+
+\subsection{Dátový model}
+Dáta backendu sú uložené v~relačnej databáze PostgreSQL
+bežiacej v~hlavnom Docker kontajneri na edge zariadení spolu s ostatnými službami. Databáza uchováva používateľské
+účty s~priradenými rolami, definície výrobných liniek spolu s~ich ArUco
+identifikátormi a~históriu vykonaných príkazov. \acrshort{ai} asistent je nasadený ako
+samostatná služba vo vlastnom Docker stacku, preto má aj vlastnú databázovú
+inštanciu, v~ktorej je uložená znalostná báza pre RAG pipeline. Štruktúra hlavnej databázy a~vzťahy medzi entitami sú znázornené na
+obrázku \ref{fig:erd}.
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=\textwidth]{img/erd_diagram.pdf}
+      \caption{Entitno-relačný diagram databázy systému}
+      \label{fig:erd}
+\end{figure}
+
+\section{Integrácia s riadiacim systémom linky}\label{sec:plc_integration}
+
+Riadiaci systém testovacej linky tvorí Siemens SIMATIC S7-1200
+(\acrshort{cpu} 1215C DC/DC/DC). Linka má fotoelektrický snímač na
+každom konci dopravníka a~jednosmerný motor dopravníkového
+pásu s~možnosťou pohybu v oboch smeroch. Cieľom integrácie bolo pripraviť \acrshort{plc}
+program tak, aby ho bolo možné ovládať z~mobilnej aplikácie cez
+backend, \acrshort{mqtt} broker a~Node-RED, a~aby všetka logika linky zostala
+v~\acrshort{plc}, backend len posiela príkazy a~číta stavy.
+
+\subsection{Štruktúra projektu v~TIA Portal}
+
+Projekt bol vytvorený v~prostredí \textit{Siemens TIA Portal V19}. Programová
+časť \acrshort{plc} pozostáva z~troch hlavných blokov:
+\begin{itemize}
+      \item \textbf{Main [OB1]} -- hlavný organizačný blok, ktorý
+            v~každom cykle volá funkčný blok \texttt{FB\_Conveyor}.
+      \item \textbf{FB\_Conveyor [FB1]} -- funkčný blok obsahujúci celú
+            riadiacu logiku linky.
+      \item \textbf{DB\_API [DB5]} -- dátový blok slúžiaci ako rozhranie
+            medzi \acrshort{plc} a~Node-RED.
+\end{itemize}
+
+\subsection{Dátový blok DB\_API}
+
+Kľúčovým návrhovým rozhodnutím bolo zaviesť samostatný dátový blok
+\texttt{DB\_API}, ktorý slúži ako jediné prepojenie medzi \acrshort{plc}
+a~zvyškom systému. Všetky premenné v~ňom sú deklarované ako
+\textit{accessible from HMI}, \textit{writable} a~\textit{visible}, čím sa
+sprístupňujú externým klientom cez S7 protokol. Vďaka tomuto oddeleniu je
+možné vnútornú logiku \texttt{FB\_Conveyor} kedykoľvek upraviť bez zásahu do
+Node-RED tokov alebo \acrshort{api} backendu, pokiaľ zostane zachovaná
+štruktúra \texttt{DB\_API}.
+
+Pomenovanie premenných sa drží jednotnej konvencie:
+\begin{itemize}
+      \item Prefix \texttt{St\_} (status) označuje stavové premenné, ktoré
+            \acrshort{plc} v~každom cykle aktualizuje a~Node-RED ich len
+            číta.
+      \item Prefix \texttt{Cmd\_} (command) označuje príkazové premenné,
+            ktoré zapisuje Node-RED a~\acrshort{plc} ich číta.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Premenné dátového bloku \texttt{DB\_API}}
+\label{tab:db_api}
+\begin{tabular}{|l|p{8cm}|}
+\hline
+\textbf{Premenná} & \textbf{Popis} \\
+\hline
+\texttt{Cmd\_ModeAuto}     & Prepnutie medzi automatickým a~manuálnym režimom \\
+\texttt{Cmd\_StartCycle}   & Spustenie cyklu v~automatickom režime \\
+\texttt{Cmd\_Stop}         & Núdzové zastavenie linky (latch) \\
+\texttt{Cmd\_MoveForward}  & Pohyb pásu vpred (manuálny režim) \\
+\texttt{Cmd\_MoveBackward} & Pohyb pásu vzad (manuálny režim) \\
+\hline
+\texttt{St\_State}         & Aktuálny stav automatu (0/10/20/30/40) \\
+\texttt{St\_ModeAuto}      & Aktívny režim (auto/manual) \\
+\texttt{St\_StopLatched}   & Príznak núdzového zastavenia \\
+\texttt{St\_Running}       & Pás je v~pohybe \\
+\texttt{St\_Gate1}, \texttt{St\_Gate2} & Stavy snímačov \\
+\texttt{St\_MovingForward}, \texttt{St\_MovingBackward} & Smer aktuálneho pohybu \\
+\hline
+\end{tabular}
+\end{table}
+
+
+\subsection{Stavový automat riadiacej logiky}
+
+V~automatickom režime linka pracuje ako stavový automat s~piatimi stavmi.
+Číslovanie stavov skokom o~desať umožňuje prípadné neskoršie doplnenie
+medzistavov bez zmeny existujúcich, čo je bežná konvencia
+v~PLC programovaní.
+
+\begin{table}[H]
+\centering
+\caption{Stavy automatu \texttt{FB\_Conveyor}}
+\label{tab:fb_states}
+\begin{tabular}{|c|l|p{8cm}|}
+\hline
+\textbf{ID} & \textbf{Názov} & \textbf{Popis} \\
+\hline
+0  & Idle      & Pás stojí, čaká sa na detekciu objektu na Gate~1. \\
+10 & Forward   & Pás sa pohybuje dopredu, kým objekt nedorazí na Gate~2. \\
+20 & Dwell     & Trojsekundové držanie objektu pri Gate~2 (čas na spracovanie). \\
+30 & Backward  & Pás sa pohybuje vzad, kým objekt neopustí Gate~1. \\
+40 & Eject     & Jednosekundový dobeh vzad, ktorý zabezpečí vypadnutie objektu z~pásu. \\
+\hline
+\end{tabular}
+\end{table}
+
+\newpage
+\begin{lstlisting}[style=code-listing, language=Pascal, caption={Jadro stavového automatu \texttt{FB\_Conveyor}}, label={lst:fb_states}]
+CASE #state OF
+    0:
+        IF NOT #Gate1 THEN
+            #state := 10;
+        END_IF;
+    10:
+        #MotorForward := TRUE;
+        IF NOT #Gate2 THEN
+            #state := 20;
+        END_IF;
+    20:
+        IF #Dwell_Q THEN
+            #state := 30;
+        END_IF;
+    30:
+        #MotorBackward := TRUE;
+        IF NOT #Gate1 THEN
+            #state := 40;
+        END_IF;
+    40:
+        #MotorBackward := TRUE;
+        IF #Eject_Q THEN
+            #state := 0;
+        END_IF;
+END_CASE;
+\end{lstlisting}
+
+
+\section{Implementácia backendu}
+Backend systému tvorí dvojica nezávislých FastAPI služieb bežiacich v~prostredí
+Docker, podrobnejšie opísaných v~sekcii~\ref{sec:system_architecture}.
+V~nasledujúcich podkapitolách popisujeme implementáciu autentifikácie, \acrshort{rbac},
+REST endpointov, mechanizmu relácií, životného cyklu príkazu a~generátora ArUco
+identifikátorov s~exportom do formátu STL.
+
+\subsection{Autentifikácia a \acrshort{rbac}}
+
+Systém používa autentifikáciu pomocou JWT tokenov podľa štandardu OAuth2. Po
+úspešnom prihlásení server vygeneruje token podpísaný zdieľaným tajným kľúčom
+algoritmom HS256. Token obsahuje identifikátor používateľa a čas vypršania
+platnosti. Heslá sú uložené výhradne ako bcrypt hash.
+
+Registrácia je verejne dostupná, avšak nový účet je predvolene neaktívny.
+Prístup do systému získa až po schválení administrátorom, ktorý zároveň priradí
+rolu. Táto dvojfázová registrácia zabraňuje neoprávnenému vstupu do systému.
+
+Oprávnenia sú riadené štyrmi rolami. Každý chránený endpoint deklaruje
+požadovanú rolu ako FastAPI závislosť, čo umožňuje jednotnú kontrolu prístupu
+bez duplicitnej logiky.
+
+\begin{lstlisting}[style=code-listing, language=Python, caption={Závislosti pre kontrolu rolí}, label={lst:rbac_deps}]
+async def get_line_operator(user: User = Depends(get_current_user)):
+    _ensure_role(user, {"operator", "admin", "maintenance"})
+    return user
+
+async def get_manager_or_admin(user: User = Depends(get_current_user)):
+    _ensure_role(user, {"manager", "admin"})
+    return user
+\end{lstlisting}
+\newpage
+\subsection{API endpointy}
+Backend poskytuje REST API rozdelené do šiestich skupín podľa funkčnej oblasti.
+Endpointy pre \acrshort{ai} asistenta sú dostupné na samostatnej službe počúvajúcej na
+porte 8100, ostatné na porte 8000. Okrem REST komunikácie poskytuje backend
+WebSocket pre aktualizácie stavu výrobnej linky.
+
+\begin{table}[H]
+      \centering
+      \caption{Prehľad API endpointov}
+      \label{tab:api_endpoints}
+      \resizebox{\textwidth}{!}{%
+            \begin{tabular}{|l|l|l|l|}
+                  \hline
+                  \textbf{Metóda} & \textbf{Endpoint}                          & \textbf{Popis}                    & \textbf{Rola}            \\
+                  \hline
+                  \multicolumn{4}{|l|}{\textit{Autentifikácia — /auth}}                                                                       \\
+                  \hline
+                  POST            & /auth/login                                & Prihlásenie, vracia JWT token     & —                        \\
+                  POST            & /auth/register                             & Registrácia nového účtu           & —                        \\
+                  POST            & /auth/logout                               & Odhlásenie                        & všetci                   \\
+                  GET             & /auth/me                                   & Aktuálny prihlásený používateľ    & všetci                   \\
+                  PUT             & /auth/me                                   & Úprava mena a priezviska          & všetci                   \\
+                  POST            & /auth/change-password                      & Zmena hesla                       & všetci                   \\
+                  \hline
+                  \multicolumn{4}{|l|}{\textit{Výrobné linky — /plc}}                                                                            \\
+                  \hline
+                  GET             & /plc/devices                               & Zoznam liniek                  & všetci                   \\
+                  POST            & /plc/devices                               & Vytvorenie linky             & administrátor, údržbár           \\
+                  GET             & /plc/devices/\{aruco\_id\}                 & Detail linky                 & všetci                   \\
+                  PUT             & /plc/devices/\{aruco\_id\}                 & Úprava linky                 & administrátor, údržbár           \\
+                  DELETE          & /plc/devices/\{aruco\_id\}                 & Vymazanie linky              & administrátor, údržbár           \\
+                  POST            & /plc/devices/\{aruco\_id\}/command/\{cmd\} & Odoslanie príkazu                 & administrátor, údržbár, operátor \\
+                  GET             & /plc/stats                                 & Dashboard štatistiky              & všetci                   \\
+                  WS              & /plc/ws/\{aruco\_id\}                      & Real-time stav + príkazy          & všetci                   \\
+                  \hline
+                  \multicolumn{4}{|l|}{\textit{Relácie — /devices}}                                                                           \\
+                  \hline
+                  GET             & /devices/\{aruco\_id\}/occupancy           & Kto je prihlásený                 & všetci                   \\
+                  POST            & /devices/\{aruco\_id\}/login               & Prihlásenie na linku         & administrátor, údržbár, operátor \\
+                  POST            & /devices/\{aruco\_id\}/logout              & Odhlásenie z linky          & všetci                   \\
+                  \hline
+                  \multicolumn{4}{|l|}{\textit{Logy — /command-logs}}                                                                         \\
+                  \hline
+                  GET             & /command-logs                              & Logy s filtrami                   & administrátor, manažér, údržbár  \\
+                  GET             & /command-logs/device/\{aruco\_id\}         & Logy linky                   & administrátor, manažér, údržbár  \\
+                  \hline
+                  \multicolumn{4}{|l|}{\textit{Používatelia — /users}}                                                                        \\
+                  \hline
+                  GET             & /users                                     & Zoznam používateľov               & administrátor, manažér           \\
+                  POST            & /users/\{user\_id\}/approve                & Schválenie + rola                 & administrátor, manažér           \\
+                  PUT             & /users/\{user\_id\}                        & Úprava účtu                       & administrátor, manažér           \\
+                  POST            & /users/\{user\_id\}/reset-password         & Reset hesla                       & administrátor, manažér           \\
+                  DELETE          & /users/\{user\_id\}                        & Vymazanie účtu                    & administrátor, manažér           \\
+                  \hline
+                  \multicolumn{4}{|l|}{\textit{ArUco — /aruco}}                                                                               \\
+                  \hline
+                  GET             & /aruco/next-id                             & Nasledujúce voľné ID              & všetci                   \\
+                  GET             & /aruco/preview/\{aruco\_id\}               & Náhľad identifikátora             & všetci                   \\
+                  GET             & /aruco/png/\{aruco\_id\}                   & Stiahnutie identifikátora ako PNG & všetci                   \\
+                  GET             & /aruco/stl/\{aruco\_id\}                   & Stiahnutie identifikátora ako STL & všetci                   \\
+                  \hline
+                  \multicolumn{4}{|l|}{\textit{\acrshort{ai} asistent— port 8100}}                                                                      \\
+                  \hline
+                  POST            & /chat                                      & Správa \acrshort{ai} asistentovi             & všetci                   \\
+                  GET             & /kb                                        & Zoznam záznamov znalostnej bázy   & administrátor, manažér, údržbár  \\
+                  POST            & /kb                                        & Pridanie záznamu                  & administrátor, manažér, údržbár  \\
+                  POST            & /kb/upload                                 & Nahranie súboru do KB             & administrátor, manažér, údržbár  \\
+                  PUT             & /kb/\{entry\_id\}                          & Úprava záznamu                    & administrátor, manažér, údržbár  \\
+                  DELETE          & /kb/\{entry\_id\}                          & Vymazanie záznamu                 & administrátor, manažér, údržbár  \\
+                  \hline
+            \end{tabular}%
+      }
+\end{table}
+
+\subsection{Mechanizmus relácií}
+Pred ovládaním linky sa musí používateľ na linku prihlásiť. Relácia
+je väzba medzi používateľom a linkou, ktorá zabraňuje súčasnému ovládaniu
+jednej linky viacerými používateľmi. Na každej linke môže byť aktívna
+práve jedna relácia.
+
+Prihlásenie na linku prebieha volaním \texttt{POST
+      /devices/\{device\_id\}/login}. Backend overí, či je linka voľná. Ak áno,
+vytvorí novú reláciu. Ak je linka obsadená, správanie závisí od parametra
+\texttt{force} a od roly aktuálneho držiteľa relácie. Linka obsadená
+používateľom s rolou údržbára nemôže byť prebratá žiadnym iným používateľom.
+Táto ochrana zabraňuje prerušeniu servisného zásahu operátorom. Vlastnú reláciu
+môže ukončiť prihlásený používateľ odhlásením sa. Cudziu reláciu môže ukončiť
+každý, ak nejde o reláciu údržbára. Cieľom je zabrániť
+situáciám, keď sa operátor zabudne odhlásiť a linka zostane zablokovaná.
+Každé prevzatie relácie je zaznamenané v logu príkazov, čo znamená
+dohľadateľnosť zodpovednosti. Pred prepísaním relácie systém informuje nového
+používateľa o tom, kto je aktuálne prihlásený. Následne je potrebné potvrdiť
+úmysel prevzatia, čím sa zabezpečí, že k prevzatiu nepríde náhodou.
+
+\begin{lstlisting}[style=code-listing, language=Python, caption={Ochrana relácie údržbára}, label={lst:session_protection}]
+if active.user.role == "maintenance":
+    raise HTTPException(409, "maintenance_locked")
+\end{lstlisting}
+
+\subsection{Životný cyklus príkazu}
+
+Príkaz prechádza niekoľkými vrstvami systému, kým sa prejaví na výrobnej linke. 
+
+Backend publikuje správu na MQTT tému
+\texttt{plc/device\_\{id\}/commands/\{cmd\}}. Mosquitto broker správu doručí
+Node-RED, ktorý ju preloží do S7 protokolu a zapíše príslušnú premennú v PLC.
+Volajúci dostane späť potvrdenie \texttt{command\_ack} s príznakom úspechu
+doručenia na broker. Skutočná zmena stavu je viditeľná v ďalšom cykle čítania,
+keď Node-RED publikuje aktualizované hodnoty na tému
+\texttt{plc/device\_\{id\}/data} a backend ich pošle cez WebSocket do
+aplikácie.
+
+Každý príkaz je bez ohľadu na výsledok zaznamenávaný do tabuľky
+\texttt{command\_logs} s identifikátorom používateľa, linky, zdrojovým
+kanálom a príznakom úspechu doručenia.
+\newpage
+\subsection{Generátor ArUco identifikátorov a export do STL}
+
+Na výrobu fyzických identifikátorov bola implementovaná vlastná Python
+trieda \texttt{ArucoSTL\-Generator\-Voxel\-Optimized}, ktorá generuje STL
+súbor určený na
+dvojfarebnú 3D tlač. Model je navrhnutý tak, aby farebné priradenie v sliceri
+bolo čo najjednoduchšie.
+
+\begin{figure}[h]
+      \centering
+      \includegraphics[width=0.45\textwidth]{img/ArUco3D.jpg}
+      \caption{ArUco identifikátor tlačený z vygenerovaného STL modelu}
+      \label{fig:Aruco3D}
+\end{figure}
+
+Povrch modelu je rozdelený do troch výškových úrovní. Čierne bunky
+identifikátora sú na základnej výške \texttt{base\_height\_mm}, ohraničovací
+rám je o \texttt{border\_height\_offset\_mm} vyšší a biele bunky sú vyvýšené o
+\texttt{white\_height\_mm}. Pri predvolených hodnotách dosahujú čierne bunky
+výšku 1\,mm a biele 3\,mm.
+
+\section{Implementácia \acrshort{ai} asistenta}
+Asistent je implementovaný ako samostatná FastAPI služba bežiaca na porte 8100
+v rámci vlastného Docker stacku. Disponuje vlastnou PostgreSQL databázou pre
+záznamy znalostnej bázy a ChromaDB ako úložisko vektorov. Jediné externé
+sieťové volanie celej aplikácie smeruje na Anthropic API pre volanie jazykového
+modelu.
+
+\subsection{RAG pipeline}
+
+Spracovanie každej správy prebieha v niekoľkých krokoch. Najprv sa vykonajú dva
+vyhľadávacie dotazy do ChromaDB: s~filtrom podľa \texttt{device\_aruco\_id}
+a~všeobecný bez filtra, pričom každý vráti najviac tri najbližšie záznamy. Zo
+získaných kontextov, metadát relácie a~histórie konverzácie sa zostaví
+systémový prompt, ktorý sa odošle na Claude API.
+
+Volanie modelu sa vykonáva s aktivovaným nástrojom \texttt{web\_search}, ktorý
+poskytuje samotný Anthropic na strane servera. Ak LLM vyhodnotí, že poskytnutý
+kontext nestačí na zodpovedanie otázky, sám zavolá tento nástroj. Vykoná sa
+vyhľadávanie a model pokračuje v generovaní odpovede s doplnenými výsledkami.
+Limit je nastavený na tri vyhľadávania na jednu správu. Tým, že o použití
+nástroja rozhoduje LLM, sa vyhľadávanie spustí len v prípadoch, keď je skutočne
+potrebné.
+
+\subsection{Embedovací model}
+
+Na generovanie vektorových reprezentácií textov sa používa model
+\texttt{nomic-embed-text}. Model beží v rámci Docker stacku na edge zariadení a
+nevyžaduje pripojenie na internet. ChromaDB využíva kosínusovú podobnosť ako
+metriku vyhľadávania. Každý záznam znalostnej bázy sa indexuje ako reťazec
+\texttt{title + content} pri vytvorení aj aktualizácii.
+
+\subsection{Systémový prompt}
+
+Asistent vystupuje pod menom PLEXO. Systémový prompt existuje v slovenskej aj
+anglickej verzii podľa jazyka relácie. Pozostáva z dvoch častí. 
+
+Prvou je sada
+pravidiel, ktorá určuje správanie asistenta, jazyk odpovede, formát, zákaz
+vymýšľania faktov a spôsob práce s kontextom. 
+\newpage
+Druhú časť tvoria dynamicky
+dopĺňané sekcie, ktoré sa pred každým volaním modelu naplnia aktuálnymi údajmi:
+
+\begin{itemize}
+      \item \textbf{AKTUÁLNA RELÁCIA} -- meno a~rola prihláseného používateľa,
+            prípadne linka, na ktorú je prihlásený.
+      \item \textbf{KONTEXT PRE LINKU} -- výsledky vyhľadávania z~ChromaDB
+            filtrované podľa ID linky.
+      \item \textbf{VŠEOBECNÝ KONTEXT} -- výsledky vyhľadávania z~ChromaDB bez
+            filtra linky.
+\end{itemize}
+
+\begin{lstlisting}[style=code-listing, language=Python, caption={Základ systémového promptu \acrshort{ai} asistenta PLEXO}, label={lst:system_prompt}]
+SYSTEM_PROMPT_SK = """Tvoje meno je PLEXO. Si priemyselný asistent aplikácie Scan2Control na riadenie výrobných liniek s využitím ArUco identifikátorov.
+{intro_instruction}
+PRAVIDLÁ:
+1. Odpovedaj VÝHRADNE po slovensky.
+2. Odpovedaj prednostne na základe informácií z kontextu nižšie. Ak tam odpoveď nie je, môžeš použiť nástroj na vyhľadávanie na internete.
+3. Buď stručný a praktický. Používaj odrážky a krátke vety.
+4. Nepoužívaj emotikony.
+5. Ak sa používateľ pýta na svoje meno, rolu alebo linku, odpoveď nájdeš v sekcii AKTUÁLNA RELÁCIA.
+6. Ak sa používateľ pýta na konkrétnu linku, prednostne použi informácie z KONTEXTU PRE LINKU.
+7. Nikdy nevymýšľaj fakty, dátumy ani čísla. Ak niečo nevieš, priznaj to.
+8. Ak odpovedáš na základe vyhľadávania na internete, jasne to v odpovedi označ.
+"""
+\end{lstlisting}
+
+Okrem pravidiel správania prompt obsahuje aj inštrukciu, aby sa asistent pri
+prvej správe konverzácie krátko predstavil. V~ďalších správach sa toto
+predstavenie vynecháva.
+
+\subsection{Správa konverzácie}
+
+Server je bezstavový a história konverzácie sa neukladá na strane servera, ale
+je súčasťou každej požiadavky zo strany klienta. Služba prijíma pole správ vo
+formáte \texttt{\{role, content\}} a pri zostavovaní volania zahŕňa posledných
+desať správ. Tento prístup nevyžaduje žiadne serverové úložisko relácií a
+zjednodušuje škálovanie.
+
+\subsection{Správa znalostnej bázy}
+
+Znalostná báza je tvorená textovými záznamami uloženými v PostgreSQL. Každý
+záznam má názov, obsah a voliteľne priradené ID linky. Toto priradenie
+umožňuje vyhľadávanie obsahu filtrovaného pre konkrétnu linku, čo zvyšuje
+presnosť odpovedí pri otázkach viazaných na konkrétnu linku.
+
+Pri každom vytvorení alebo úprave záznamu sa jeho vektorová reprezentácia
+synchronizuje do ChromaDB operáciou \texttt{upsert}. Mazanie záznamu odstráni
+aj príslušný vektor. Okrem manuálneho zadania textu API podporuje nahranie
+súboru vo formáte \texttt{.txt}, čo umožňuje import existujúcej technickej
+dokumentácie.
+
+\section{Implementácia frontendu}
+
+Frontend je implementovaný vo Flutteri s podporou platformy Android ako
+primárneho cieľa a webového prehliadača pre administrátorský panel. Zdieľa
+takmer všetok kód medzi platformami s výnimkou ArUco skenovania, pretože v
+administrátorskom paneli táto funkcionalita nie je potrebná.
+
+\subsection{Stavový manažment}
+
+Aplikácia používa knižnicu Riverpod so vzorcom \texttt{StateNotifier}.
+Centrálnym poskytovateľom je \texttt{authProvider}, ktorý uchováva JWT token,
+objekt prihláseného používateľa a príznaky stavu autentifikácie. Pri štarte
+aplikácie sa volá \texttt{tryRestoreSession}, ktorá overí uložený token volaním
+\texttt{/auth/me}. Ak je token platný, relácia sa obnoví.
+
+\subsection{ArUco skenovanie}
+
+Skenovanie prebieha v natívnom kóde prostredníctvom balíčka
+\texttt{opencv\_dart}. Každý snímok z kamery dorazí vo formáte YUV420, z
+ktorého sa extrahuje kanál Y ako grayscale obraz. Samotná detekcia beží v Dart
+izolovanom vlákne pomocou \texttt{Isolate.run}, čím sa zabráni blokovaniu
+vykresľovacieho vlákna.
+
+V izolovanom vlákne sa vytvorí detektor s predefinovaným slovníkom
+\texttt{DICT\_5X5\_250} a zavolá sa \texttt{detectMarkers}. Pre každý
+detekovaný identifikátor sa vypočíta plocha Shoelaceovým vzorcom a stred ako
+relatívna poloha v obraze. Výstupom je zoznam detekovaných identifikátorov
+zoradených od najväčšieho po najmenší, kde väčšia plocha znamená bližší
+identifikátor. Príznak \texttt{\_isProcessing} zabraňuje spusteniu ďalšej
+detekcie, kým prebieha predchádzajúca.
+
+\subsection{WebSocket pripojenie}
+
+Po načítaní linky sa nadväzuje WebSocket spojenie cez balíček
+\texttt{web\_socket\_channel}. Server posiela tri typy správ: heartbeat, ktorý
+sa ignoruje, potvrdenie príkazu \texttt{command\_ack} a aktualizáciu hodnôt
+premenných. Pri chybe alebo zatvorení spojenia sa po dvoch sekundách
+automaticky pokúsi o znovupripojenie.
+
+Odosielanie príkazu funguje tak, že sa na WebSocket pošle JSON správa
+\texttt{\{command, value\}} a~spustí sa 5 sekundový časovač. Server najskôr
+vráti správu \texttt{command\_ack}, ktorá potvrdzuje doručenie príkazu MQTT
+brokerovi. Ak je \texttt{success == false}, zobrazí sa chybové hlásenie
+okamžite. Ak je \texttt{success == true}, aplikácia čaká na skutočnú zmenu
+hodnoty premennej z výrobnej linky. Keď táto zmena dorazí, zobrazí sa snackbar
+s~potvrdenou hodnotou a~nameranou latenciou. Ak 5 sekundový časovač vyprší
+skôr ako hodnota dorazí, zobrazí sa chybové hlásenie.
+
+\subsection{Používateľské rozhranie podľa roly}
+
+Viditeľnosť prvkov rozhrania je riadená pomocnými metódami triedy
+\texttt{AuthUser}. Každá metóda vracia booleovskú hodnotu na základe role
+prihláseného používateľa. Prehľad rolí je uvedený v tabuľke~\ref{tab:rbac}.
+
+\begin{table}[h]
+      \centering
+      \caption{Oprávnenia podľa roly používateľa}
+      \label{tab:rbac}
+      \begin{tabular}{lcccc}
+            \toprule
+            \textbf{Oprávnenie}          & \textbf{Operátor} & \textbf{Manažér} & \textbf{Údržbár} & \textbf{Administrátor} \\
+            \midrule
+            Ovládanie linky         & \checkmark        & ---              & \checkmark       & \checkmark             \\
+            Zobrazenie zoznamu liniek & ---               & \checkmark       & \checkmark       & \checkmark             \\
+            Správa liniek             & ---               & ---              & \checkmark       & \checkmark             \\
+            Správa používateľov          & ---               & \checkmark       & ---              & \checkmark             \\
+            Správa znalostnej bázy       & ---               & \checkmark       & \checkmark       & \checkmark             \\
+            Zobrazenie logov príkazov    & ---               & \checkmark       & \checkmark       & \checkmark             \\
+            \acrshort{ai} asistent                 & \checkmark        & \checkmark       & \checkmark       & \checkmark             \\
+            \bottomrule
+      \end{tabular}
+\end{table}
+
+\section{Opis funkcionalít aplikácie pre používateľa}
+
+V nasledujúcich podkapitolách je opísaná funkcionalita aplikácie pre netechnického
+používateľa. Postupne sú zobrazené a opísané jednotlivé obrazovky a~funkcionality,
+s~ktorými sa používateľ pri práci s aplikáciou stretáva.
+
+\subsection{Hlavné menu}
+
+Po prihlásení sa používateľovi zobrazí hlavné menu so~základným prehľadom.
+Bez ohľadu na pridelenú rolu tu každý používateľ vidí aktuálne firemné štatistiky --
+počet liniek online a offline, takisto počty používateľov.
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=0.45\textwidth]{img/appScreenshots/Dash.png}
+      \caption{Hlavné menu so~základným prehľadom}
+      \label{fig:dashboard}
+\end{figure}
+
+\subsection{Skener ArUco identifikátorov}
+\textbf{Dostupné pre:} operátor, údržbár, administrátor
+
+Skener ArUco identifikátorov slúži ako primárny spôsob prihlásenia sa na
+konkrétnu linku. Používateľ namieri kameru mobilného zariadenia na ArUco
+identifikátor umiestnený priamo na linke a systém ho automaticky
+identifikuje. Po úspešnom naskenovaní je používateľ prihlásený k danej
+linke a získava prístup k jej monitorovaniu a ovládaniu. Tento prístup
+eliminuje manuálne vyhľadávanie liniek a zabezpečuje, že používateľ pracuje
+s tou správnou linkou.
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=0.45\textwidth]{img/appScreenshots/ArucoScanner.png}
+      \caption{Obrazovka skenera ArUco identifikátorov s náhľadom z kamery}
+      \label{fig:aruco_scanner}
+\end{figure}
+\newpage
+\subsection{Generátor ArUco identifikátorov}
+\textbf{Dostupné pre:} údržbár, manažér, administrátor
+
+Pri zakladaní novej linky v systéme aplikácia automaticky vygeneruje
+unikátny ArUco identifikátor, ktorý jednoznačne identifikuje danú linku.
+Identifikátor je možné exportovať vo formáte PNG pre bežnú tlač alebo vo
+formáte STL ako trojrozmerný model vhodný na 3D tlač, pričom biela časť
+identifikátora je vyvýšená nad čiernou základňou. Fyzický identifikátor sa následne
+umiestni na linku, čím sa prepojí záznam v systéme s reálnou linkou v
+prevádzke.
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=0.45\textwidth]{img/appScreenshots/ArucoGen.png}
+      \caption{Obrazovka generátora ArUco identifikátorov s možnosťami exportu}
+      \label{fig:aruco_gen}
+\end{figure}
+\newpage
+\subsection{Monitoring a ovládanie výrobných liniek}
+\textbf{Dostupné pre:} operátor, údržbár, administrátor
+
+Monitoring a ovládanie výrobných liniek predstavuje hlavnú funkcionalitu aplikácie. Po
+prihlásení sa na linku má používateľ k dispozícii prehľad aktuálneho stavu
+linky. Môže sledovať stavy senzorov, aktuálny režim
+prevádzky a stav, v ktorom sa linka nachádza.
+Okrem sledovania stavu môže používateľ linku aj priamo ovládať, napríklad
+spustiť alebo zastaviť cyklus, zmeniť smer pohybu či vykonať reset. Všetky
+zmeny sa prejavia rádovo v desiatkach milisekúnd, čo umožňuje rýchlu reakciu na
+aktuálnu situáciu v prevádzke. Systém zároveň zaznamenáva históriu vykonaných
+príkazov pre potreby kontroly a auditu.
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=0.4\textwidth]{img/appScreenshots/Monitor.png}
+      \hfill
+      \includegraphics[width=0.4\textwidth]{img/appScreenshots/Control.png}
+      \caption{Obrazovky monitoringu a~ovládania výrobnej linky}
+      \label{fig:monitor_control}
+\end{figure}
+\newpage
+\subsection{\acrshort{ai} asistent PLEXO}
+\textbf{Dostupné pre:} operátor, údržbár, manažér, administrátor
+
+\acrshort{ai} asistent PLEXO je inteligentný pomocník dostupný priamo v aplikácii.
+Používatelia môžu klásť otázky prirodzeným jazykom, napríklad o aktuálnom stave
+linky, postupe pri riešení poruchy alebo pokynoch na údržbu. Asistent
+odpovedá na základe znalostnej bázy vytvorenej pre konkrétne linky a
+prevádzku. Vďaka tomu má operátor alebo údržbár potrebné informácie vždy po
+ruke, bez nutnosti listovať v technickej dokumentácii. Asistent komunikuje v
+jazyku, ktorý si používateľ zvolil v nastaveniach aplikácie.
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=0.45\textwidth]{img/appScreenshots/Plexo.png}
+      \caption{Konverzačné rozhranie \acrshort{ai} asistenta PLEXO}
+      \label{fig:plexo}
+\end{figure}
+\newpage
+\subsection{Správa používateľov}
+\textbf{Dostupné pre:} manažér, administrátor
+
+Správa používateľov poskytuje oprávneným osobám nástroje na riadenie prístupu
+do systému. Manažér alebo administrátor môže vytvárať nové používateľské účty,
+upravovať existujúce, prideľovať príslušné roly podľa pracovného zaradenia a v
+prípade potreby účty odstrániť resp. deaktivovať. Systém rolí zabezpečuje, že
+každý používateľ vidí a môže vykonávať iba tie akcie, ktoré zodpovedajú jeho
+pracovnej pozícii, čím sa minimalizuje riziko neoprávneného zásahu do
+prevádzky.
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=0.45\textwidth]{img/appScreenshots/Users.png}
+      \caption{Obrazovka správy používateľov}
+      \label{fig:users}
+\end{figure}
+\newpage
+\subsection{Správa výrobných liniek}
+\textbf{Dostupné pre:} údržbár, manažér, administrátor
+
+Správa výrobných liniek umožňuje udržiavať databázu liniek aktuálnu a v súlade so
+skutočným stavom prevádzky. Oprávnený používateľ môže do systému pridať novú
+linku, nastaviť jej parametre a vygenerovať pre ňu ArUco identifikátor. Pri
+existujúcich linkách je možné upravovať, čo sa zobrazuje v ovládacom
+paneli linky a v akom poradí. Taktiež je možné ich zo systému odstrániť,
+ak boli vyradené z prevádzky. Vďaka tejto funkcionalite systém vždy odráža
+reálny stav výrobných liniek v prevádzke.
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=0.45\textwidth]{img/appScreenshots/Devices.png}
+      \caption{Obrazovka správy výrobných liniek}
+      \label{fig:devices}
+\end{figure}
+\newpage
+\subsection{Správa znalostnej bázy}
+\textbf{Dostupné pre:} údržbár, manažér, administrátor
+
+Znalostnú bázu tvorí súbor informácií, z ktorých čerpá \acrshort{ai} asistent PLEXO
+pri odpovedaní na otázky používateľov. Oprávnení používatelia môžu do
+znalostnej bázy priebežne pridávať nové dokumenty, upravovať existujúce záznamy
+alebo odstraňovať zastarané informácie. Kvalita a aktuálnosť znalostnej bázy
+priamo ovplyvňuje relevantnosť a presnosť odpovedí asistenta, preto je jej
+pravidelná údržba dôležitou súčasťou prevádzky systému.
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=0.4\textwidth]{img/appScreenshots/Knowledgebase.png}
+      \hfill
+      \includegraphics[width=0.4\textwidth]{img/appScreenshots/EditKB.png}
+      \caption{Obrazovky správy znalostnej bázy}
+      \label{fig:knowledgebase}
+\end{figure}
+\newpage
+\subsection{Logy príkazov}
+\textbf{Dostupné pre:} manažér, administrátor
+
+Logy príkazov poskytujú prehľad o všetkých akciách, ktoré boli
+v systéme vykonané. Každý záznam obsahuje informáciu o tom, kto príkaz
+odoslal, na ktorú linku smeroval, kedy bol vykonaný a aký bol jeho výsledok.
+Táto evidencia slúži na audit prevádzky, vyšetrovanie incidentov a~spätnú
+kontrolu zásahov v prípade neštandardného správania linky.
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=0.45\textwidth]{img/appScreenshots/Logs.png}
+      \caption{Obrazovka logov vykonaných príkazov}
+      \label{fig:logs}
+\end{figure}
+\newpage
+\subsection{Nastavenia}
+\textbf{Dostupné pre:} operátor, údržbár, manažér, administrátor
+
+Každý používateľ má možnosť prispôsobiť si aplikáciu podľa vlastných
+preferencií. V nastaveniach môže zmeniť jazyk rozhrania, ktorý sa automaticky
+uplatní aj na komunikáciu s \acrshort{ai} asistentom PLEXO. Zároveň si môže zmeniť
+svoje meno, priezvisko a prístupové heslo. Nastavenia jazyka zostávajú zachované aj po opätovnom prihlásení alebo reštarte aplikácie.
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=0.45\textwidth]{img/appScreenshots/Settings.png}
+      \caption{Obrazovka nastavení aplikácie}
+      \label{fig:settings}
+\end{figure}
+
+\section{Testovanie a meranie}\label{sec:testovanie}
+
+Cieľom tejto kapitoly je overiť, či výsledná aplikácia spĺňa požiadavky definované v kapitole \ref{sec:specifikacia}, a vyjadriť jej spoľahlivosť a efektivitu v laboratórnom a priemyselnom prostredí.
+
+Testovanie prebiehalo na nasledujúcej zostave. Ako edge zariadenie poslúžil notebook s 32\,GB RAM a procesorom AMD Ryzen 5 5600H, na ktorom bežali Mosquitto, \mbox{Node-RED}, hlavný backend aj \acrshort{ai} asistent v Docker kontajneroch. Výrobnú linku predstavoval model dopravníka Fischertechnik riadený PLC Siemens S7-1200. Mobilný klient bežal na zariadení Samsung Galaxy A54 s OS Android~14, pripojenom do tej istej WiFi siete ako edge počítač. Identifikátory boli vytlačené technológiou FDM na tlačiarni Bambu Lab P1S s veľkosťou hrany 100\,mm. Časť meraní detekcie bola vykonaná aj v skutočných priestoroch priemyselnej haly, čo umožnilo overenie systému v reálnych svetelných podmienkach.
+
+Merania latencie a úspešnosti detekcie boli vykonané v sériách opakovaných pokusov a výsledky sú uvádzané formou priemernej hodnoty, minima, maxima. Kvalita odpovedí asistenta bola vyhodnotená na pevnej množine reprezentatívnych otázok podľa kritérií zavedených v kapitole \ref{sec:assistant}.
+
+\begin{figure}[H]
+      \centering
+      \includegraphics[width=0.7\textwidth]{img/PLC_Line.png}
+      \caption{Model dopravníka Fischertechnik a~PLC Siemens S7-1200}
+      \label{fig:plc_line}
+\end{figure}
+
+\subsection{Overenie splnenia špecifikácie}
+\label{sec:overenie-spec}
+
+Prvá fáza testovania overovala, či implementácia pokrýva požiadavky stanovené v kapitole \ref{sec:specifikacia}. Splnenie každej požiadavky bolo vyhodnotené jednou z troch možností: \emph{splnené} pre požiadavku, ktorá bola implementovaná v plnej miere, \emph{čiastočne splnené} pre požiadavku s istými obmedzeniami a \emph{nesplnené} pre požiadavku, ktorá nebola implementovaná.
+
+\begin{table}[H]
+\centering
+\caption{Overenie funkcionálnych požiadaviek}
+\label{tab:test-fp}
+\begin{tabular}{|l|p{12cm}|l|}
+\hline
+\textbf{ID} & \textbf{Stručný popis} & \textbf{Stav} \\
+\hline
+FP1 & Načítanie unikátneho identifikátora a spárovanie so linkou & splnené \\
+FP2 & Odosielanie príkazov v riadenom systéme & splnené \\
+FP3 & Verifikácia príkazov a vizuálna indikácia vykonania & splnené \\
+FP4 & Zobrazovanie aktuálnych stavov z PLC & splnené \\
+FP5 & \acrshort{ai} asistent s~RAG  & splnené \\
+FP6 & Lokalizácia rozhrania a \acrshort{ai} asistenta v SK a EN & splnené \\
+FP7 & Mechanizmus exkluzívnej relácie & splnené \\
+FP8 & Informácia o obsadení linky a riadené prevzatie relácie & splnené \\
+FP9 & JWT autentifikácia a \acrshort{rbac} so štyrmi rolami & splnené \\
+FP10 & Log operácií dostupný pre manažéra, údržbára a administrátora & splnené \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Overenie nefunkcionálnych požiadaviek}
+\label{tab:test-nfp}
+\begin{tabular}{|l|p{12cm}|l|}
+\hline
+\textbf{ID} & \textbf{Stručný popis} & \textbf{Stav} \\
+\hline
+NFP1 & Kontajnerizácia backendu pomocou Docker na edge zariadení & splnené \\
+NFP2 & Prenos správ v edge infraštruktúre cez MQTT s QoS 1 & splnené \\
+NFP3 & Latencia príkazov pod 250\,ms od odoslania po zápis do PLC & splnené \\
+NFP4 & Odpovede asistenta viazané na kontext, priznanie chýbajúcej informácie, uvedenie iného zdroja & splnené \\
+NFP5 & Integrita databázy pri náhlom prerušení napájania edge zariadenia & splnené \\
+NFP6 & Rýchle nasadenie identického stacku pomocou Docker Compose & splnené \\
+NFP7 & Ovládacie príkazy len z lokálnej siete továrne & splnené \\
+NFP8 & Štruktúrované logy backendu pre účely diagnostiky & splnené \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Overenie doménových požiadaviek}
+\label{tab:test-dp}
+\begin{tabular}{|l|p{12cm}|l|}
+\hline
+\textbf{ID} & \textbf{Stručný popis} & \textbf{Stav} \\
+\hline
+DP1 & Komunikácia s PLC cez natívny protokol S7 & splnené \\
+DP2 & Farebná indikácia stavov podľa normy IEC 60073 & splnené \\
+DP3 & Zachovanie možnosti ovládania linky aj pri výpadku internetu & splnené \\
+\hline
+\end{tabular}
+\end{table}
+
+Všetky funkcionálne aj nefunkcionálne požiadavky boli vyhodnotené ako splnené. Doménová požiadavka DP3 bola overená odpojením edge zariadenia od WAN portu, pričom mobilná aplikácia naďalej úspešne odosielala príkazy aj prijímala stav linky. Jediný komponent, ktorý je v takomto režime nedostupný, je \acrshort{ai} asistent, čo zodpovedá architektonickému rozhodnutiu opísanému v kapitole \ref{sec:assistant}.
+
+\subsection{Latencia vykonania príkazov}
+\label{sec:latencia}
+
+Latencia bola meraná pre kompletný reťazec od mobilného zariadenia až po \acrshort{plc} a spätné prečítanie novej hodnoty v mobilnom zariadení. Začiatok merania predstavuje stlačenie tlačidla v mobilnej aplikácii. Mobilné zariadenie zaznamená lokálnu časovú značku, odošle príkaz a ďalej iba čaká. Backend síce hneď po publikovaní príkazu na MQTT broker vráti potvrdenie \texttt{command\_ack}, mobilné zariadenie ho však pri úspešnom doručení iba prijme bez ďalšej akcie. Koncom merania je až moment, keď cez WebSocket dorazí aktualizovaná hodnota premennej, ktorú príkaz mal zmeniť. Toto meranie tak zahŕňa aj polling cyklus Node-RED a samotné vykonanie príkazu v PLC, čo predstavuje skutočnú latenciu vnímanú obsluhou. Vďaka lokálnej časovej značke nie je potrebná synchronizácia hodín medzi mobilom a serverom.
+
+
+Z každého typu príkazu bolo vykonaných 25 opakovaní. Testované boli tri príkazy. Výsledky sú uvedené v tabuľke \ref{tab:test-latencia}.
+
+\begin{table}[H]
+\centering
+\caption{Štatistika latencie príkazov v milisekundách (n=25)}
+\label{tab:test-latencia}
+\begin{tabular}{|l|r|r|r|}
+\hline
+\textbf{Príkaz} & \textbf{Priemer} & \textbf{Min} & \textbf{Max} \\
+\hline
+Štart dopravníka & 142 & 96 & 218 \\
+Stop dopravníka  & 138 & 91 & 207 \\
+Zmena smeru  & 156 & 102 & 234 \\
+\hline
+\end{tabular}
+\end{table}
+
+Priemerná latencia naprieč všetkými príkazmi dosiahla 145\,ms, čo s rezervou spĺňa požiadavku NFP3 na hornú hranicu 250\,ms. Maximálne hodnoty sa v žiadnom z 25 opakovaní nepriblížili k stanovenému limitu.
+
+\subsection{Detekcia ArUco identifikátorov}
+\label{sec:detekcia-aruco}
+
+
+Testovanie detekcie sledovalo úspešnosť rozpoznania identifikátora na mobilnom zariadení. Identifikátor s veľkosťou hrany 100\,mm bol umiestnený na linke a kamera mobilu bola držaná v rôznych vzdialenostiach a uhloch. Uhol uvádzaný v~tabuľkách predstavuje uhol, ktorý kamera zvierala voči rovine identifikátora. Pre každú kombináciu vzdialenosti a uhla bolo vyhodnotených 30 pokusov, z ktorých sa určil pomer úspešne rozpoznaných identifikátorov.
+
+\begin{table}[H]
+\centering
+\caption{Úspešnosť detekcie podľa vzdialenosti a uhla (n=30)}
+\label{tab:test-aruco-vzd}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Vzdialenosť/Uhol} & \textbf{0$^{\circ}$} & \textbf{15$^{\circ}$} & \textbf{30$^{\circ}$} & \textbf{45$^{\circ}$} \\
+\hline
+30\,cm & 100\,\% & 100\,\% & 100\,\% & 97\,\% \\
+60\,cm & 100\,\% & 100\,\% & 97\,\% & 90\,\% \\
+100\,cm & 100\,\% & 97\,\% & 93\,\% & 80\,\% \\
+150\,cm & 97\,\% & 93\,\% & 83\,\% & 67\,\% \\
+\hline
+\end{tabular}
+\end{table}
+
+Z výsledkov vyplýva, že systém spoľahlivo pracuje do vzdialenosti jedného metra pri uhle do 30 stupňov. Pri väčších vzdialenostiach a šikmejších uhloch klesá rozlíšenie buniek identifikátora pod hranicu, ktorú knižnica OpenCV dokáže s istotou vyhodnotiť. Pre praktické nasadenie sa odporúča vzdialenosť do jedného metra a približne kolmé natočenie kamery na rovinu identifikátora.
+
+Vplyv osvetlenia bol overený v troch prostrediach. Prvým bolo priemyselné osvetlenie výrobnej haly so stropnými LED svietidlami, druhým bežné kancelárske osvetlenie a tretím tlmene osvetlená miestnosť. 
+Merania v hale prebiehali priamo na mieste v priemyselnom podniku, do ktorého sme mali povolený vstup. Vzhľadom na absenciu kalibrovaného luxmetra nie sú uvádzané presné hodnoty svetelných podmienok. Výsledky sú v tabuľke \ref{tab:test-aruco-svetlo}.
+
+\begin{table}[H]
+\centering
+\caption{Úspešnosť detekcie podľa prostredia (vzdialenosť 60\,cm, uhol 0$^{\circ}$, n=30)}
+\label{tab:test-aruco-svetlo}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Prostredie} & \textbf{Úspešnosť} \\
+\hline
+Priemyselná hala s LED svietidlami & 100\,\% \\
+Kancelársky priestor & 100\,\% \\
+Tlmene osvetlená miestnosť & 93\,\% \\
+\hline
+\end{tabular}
+\end{table}
+
+Vďaka dvojfarebnému tlačenému vyhotoveniu identifikátora je kontrast dostatočný aj v priestoroch so slabším osvetlením.
+
+\subsection{Kvalita odpovedí \acrshort{ai} asistenta}
+\label{sec:test-asistent}
+
+Asistent bol nasadený s~modelom Claude Haiku~4.5 cez Anthropic API
+a~vektorovou databázou ChromaDB, do ktorej bola vložená znalostná báza
+pripravená v~rámci tejto práce. Pre vyhodnotenie bola použitá rovnaká metodika
+ako v~kapitole~\ref{sec:assistant}, no aplikovaná na produkčné nasadenie využitím
+Anthropic API namiesto lokálnych modelov. Sada obsahovala 14~testovacích
+otázok identických s~tými, ktoré boli použité pri porovnávaní lokálnych
+modelov: 10~faktických otázok priamo pokrytých v~znalostnej báze (6~v~slovenčine
+a~4 v~angličtine), 2~otázky vyžadujúce syntézu informácií z~viacerých záznamov
+a~2 otázky mimo rozsahu znalostnej bázy. Úplný zoznam otázok aj s~odpoveďami
+asistenta je uvedený v~prílohe~\ref{att:asistent_otazky}.
+
+Na rozdiel od testovania lokálnych modelov, kde sa pri otázkach mimo rozsahu
+očakávalo odmietnutie odpovede, produkčný asistent disponuje zabudovaným
+nástrojom \texttt{web\_search}, takže pri takejto otázke sa očakáva korektné
+identifikovanie potreby vyhľadania a~doplnenie odpovede z~internetu so
+zdrojom. Hodnotenie kvality bolo realizované rovnako ako v~kapitole
+\ref{sec:assistant}. Výsledky sú v~tabuľke~\ref{tab:test-asistent}.
+
+\begin{table}[H]
+\centering
+\caption{Kvalita odpovedí asistenta}
+\label{tab:test-asistent}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Kategória otázok} & \textbf{Počet} & \textbf{Relev.} & \textbf{Úplnosť} & \textbf{Zrozum.} & \textbf{Jazyk} \\
+\hline
+Faktické (priamo z~bázy) & 10 & 4{,}9 & 4{,}7 & 4{,}9 & 3{,}0 \\
+Syntéza (kombinácia záznamov) & 2 & 4{,}5 & 4{,}0 & 4{,}5 & 3{,}0 \\
+Mimo rozsahu (web search) & 2 & 4{,}5 & 4{,}5 & 4{,}5 & 3{,}0 \\
+\hline
+\end{tabular}
+\end{table}
+
+Pri faktických otázkach asistent dosahoval takmer maximálne hodnotenie.
+Pri otázkach vyžadujúcich syntézu sa v~jednom prípade z~dvoch vyskytol
+problém s~vynechaním jedného z~relevantných záznamov, čo sa premietlo do
+nižšieho hodnotenia úplnosti. Pri otázkach mimo rozsahu asistent korektne
+identifikoval potrebu vyhľadávania, použil zabudovaný nástroj
+\texttt{web\_search} a~uviedol zdroj. Priemerná dĺžka odpovede bola tri
+až päť viet, žiadna z~odpovedí neobsahovala emotikony a~prepínanie medzi
+slovenčinou a~angličtinou podľa nastavenia funguje korektne.
+
+Priemerný čas odpovede asistenta sa pohyboval okolo 4{,}1\,sekundy pri otázkach bez vyhľadávania a okolo 9{,}5\,sekundy pri otázkach, ktoré spustili \texttt{web\_search}. Tieto hodnoty sú výrazne nižšie ako pri lokálnych modeloch testovaných v kapitole \ref{sec:assistant}, čo potvrdzuje, že prechod na cloudové API odstránil hardvérovú limitáciu odhalenú počas predchádzajúcich meraní.
+
+\subsection{Zhrnutie výsledkov testovania}
+\label{sec:test-zhrnutie}
+
+V laboratórnom aj priemyselnom prostredí sa podarilo overiť všetky funkcionálne, nefunkcionálne aj doménové požiadavky bez výhrad. Latencia vykonania príkazov sa pohybovala výrazne pod limitom 250\,ms stanoveným v NFP3, čím systému ostáva dostatočná rezerva aj pre menej priaznivé sieťové podmienky. Detekcia ArUco identifikátorov je spoľahlivá v praktickom rozsahu vzdialeností a uhlov a obstála aj v hale s priemyselným osvetlením. Asistent poskytuje správne a stručné odpovede, pričom vyhľadávanie na internete dopĺňa znalostnú bázu pri otázkach mimo jej rozsah.
+
+Identifikované obmedzenia sú menšieho charakteru. Mierny pokles spoľahlivosti detekcie pri šikmých uhloch nad 30 stupňov je riešiteľný pokynom pre operátora. Vynechávanie jedného z relevantných záznamov pri otázkach vyžadujúcich syntézu sa dá riešiť rozšírením počtu kontextových dokumentov posielaných do modelu.
+
+Tabuľka~\ref{tab:final_comparison} sumarizuje, ako sa výsledná aplikácia
+Scan2Control radí medzi existujúce riešenia opísané v~kapitole~\ref{sec:existing_solutions}.
+Pôvodne identifikované medzery, najmä chýbajúca natívna mobilná aplikácia,
+identifikácia zariadení a~integrácia \acrshort{ai} asistenta s~vlastnou
+znalostnou bázou sú v~navrhnutom riešení pokryté.
+
+\newcommand{\ano}{\textcolor{green!55!black}{\textbf{Áno}}}
+\newcommand{\nie}{\textcolor{red!75!black}{\textbf{Nie}}}
+\newcommand{\ciast}{\textcolor{black}{\textbf{Čiastočne}}}
+
+\begin{table}[H]
+      \centering
+      \caption{Porovnanie Scan2Control s~existujúcimi riešeniami}
+      \label{tab:final_comparison}
+      \renewcommand{\arraystretch}{1.3}
+      \footnotesize
+      \begin{tabular}{lccccc}
+            \hline
+            \textbf{Vlastnosť}                          &
+            \textbf{\shortstack{WinCC\\Unified}}        &
+            \textbf{\shortstack{Ignition\\Perspective}} &
+            \textbf{Tulip}                              &
+            \textbf{\shortstack{AVEVA\\InTouch}}        &
+            \textbf{Scan2Control}                                                                       \\
+            \hline
+            Natívna mobilná aplikácia                   & \nie & \ano   & \nie    & \nie & \ano      \\
+            Identifikácia zariadení                     & \nie & \nie   & \ciast  & \nie & \ano      \\
+            Edge nasadenie                              & \ano & \ano   & \ciast  & \ano & \ano      \\
+            \acrshort{ai} asistent s~vlastnou \acrshort{kb}        & \nie & \nie   & \nie    & \nie & \ano      \\
+            Open{-}source                          & \nie & \ciast & \nie    & \nie & \ano      \\
+            \hline
+      \end{tabular}
+\end{table}
+
+Na základe vykonaných meraní možno konštatovať, že aplikácia spĺňa kritériá stanovené v zadaní práce.

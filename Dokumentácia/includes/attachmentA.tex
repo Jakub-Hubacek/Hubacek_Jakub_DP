@@ -1,0 +1,45 @@
+Projekt je rozdelený do troch hlavných častí: zdrojový kód aplikácie v priečinku
+\textit{Scan2Control}, použité obrázky v priečinku \textit{Obrázky}
+a~zdrojové súbory samotnej dokumentácie v priečinku \textit{Dokumentácia}.
+\newline
+Dostupné na stiahnutie na \url{https://github.com/Jakub-Hubacek/Hubacek_Jakub_DP}.
+\newline
+\dirtree{%
+.1 Scan2Control/.
+.2 backend/ \DTcomment{hlavný backend, MQTT, Node-RED}.
+.3 app/ \DTcomment{zdrojový kód FastAPI služby}.
+.4 routers/ \DTcomment{REST a WebSocket endpointy}.
+.4 services/ \DTcomment{biznis logika, MQTT, autentifikácia}.
+.4 models.py \DTcomment{databázové modely}.
+.4 schemas.py \DTcomment{Pydantic schémy}.
+.3 mosquitto/ \DTcomment{konfigurácia MQTT brokera}.
+.3 node-red/ \DTcomment{Node-RED flows pre S7 komunikáciu}.
+.3 Dockerfile.
+.3 docker-compose.yml.
+.2 assistant/ \DTcomment{AI asistent PLEXO}.
+.3 app/ \DTcomment{zdrojový kód FastAPI služby}.
+.4 routers/ \DTcomment{REST endpointy asistenta a znalostnej bázy}.
+.4 services/ \DTcomment{RAG pipeline, ChromaDB}.
+.4 seed\_kb.py \DTcomment{predvolený obsah znalostnej bázy}.
+.3 Dockerfile.
+.3 docker-compose.yml.
+.2 frontend/ \DTcomment{mobilná aplikácia Flutter}.
+.3 lib/.
+.4 features/ \DTcomment{jednotlivé funkcionality}.
+.4 l10n/ \DTcomment{lokalizácia (SK, EN)}.
+.4 state/ \DTcomment{Riverpod stavový manažment}.
+.4 routing/ \DTcomment{navigácia}.
+.4 main.dart.
+.3 android/ \DTcomment{Android konfigurácia}.
+.2 plc\_project/ \DTcomment{projekt pre PLC}.
+.1 Obr\'azky/.
+.2 Diagramy\_SK/ \DTcomment{diagramy v slovenskom jazyku}.
+.2 Diagramy\_EN/ \DTcomment{diagramy v anglickom jazyku}.
+.2 Sn\'imky\_obrazovky\_SK/ \DTcomment{sn\'imky obrazoviek v SK}.
+.2 Sn\'imky\_obrazovky\_EN/ \DTcomment{sn\'imky obrazoviek v EN}.
+.1 Dokument\'acia/.
+.2 FEIstyle.cls \DTcomment{súbor štýlov pre písanie diplomovej práce}.
+.2 thesis.tex \DTcomment{hlavný súbor diplomovej práce}.
+.2 includes/ \DTcomment{textový obsah práce a bibliografia}.
+.2 img/ \DTcomment{obrázky použité v~práci}.
+}
